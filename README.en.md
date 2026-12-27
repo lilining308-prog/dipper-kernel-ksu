@@ -72,7 +72,7 @@ This project is for personal learning and research only; commercial use is not o
 All upstream copyright and license notices are preserved; for corresponding source code, see the patches in this repository, the upstream repository links, and the source offer.
 This project does not guarantee that this combined distribution is legally uncontested; if you cannot accept this risk, do not use or distribute this kernel.
 
-Original docs and scripts are GPL-2.0, see LICENSE. Code from KernelSU-Next and SUSFS in the patches keeps its upstream GPL-3.0, without any downgrade claim; the full GPL-3.0 license text is at LICENSES/GPL-3.0.txt, details in [THIRD_PARTY.md](THIRD_PARTY.md). Upstream copyright and SPDX comments in the patches are preserved untouched.
+Original docs and scripts are GPL-2.0, see LICENSE. Code from KernelSU-Next and SUSFS in the patches keeps its upstream GPL-3.0, without any downgrade claim; the full GPL-3.0 license text is at LICENSES/GPL-3.0.txt, details in [THIRD_PARTY.en.md](THIRD_PARTY.en.md). Upstream copyright and SPDX comments in the patches are preserved untouched.
 
 The corresponding source of the binary is the base commit above plus the patches plus build.sh. Under GPL-2.0 §3(b), for three years from the latest release the complete corresponding source can be requested for free via this repository's Issues, at actual cost of transfer only.
 
