@@ -24,3 +24,28 @@
 
 刷机有风险,变砖自负。请务必先备份原厂 boot.img 并校验哈希。本镜像仅供学习研究。
 Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. For educational use only.
+
+---
+
+## English
+
+Licensing is layered — original work vs upstream code vs references:
+
+| Component | Upstream | License | How it is handled here |
+|---|---|---|---|
+| Original docs and scripts (README, build.sh, config templates) | — | **GPL-2.0** (LICENSE is the full text) | Authored here |
+| Kernel base | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) (lineage-23.2 @ `2b66b1447c46`) | GPL-2.0 (upstream, unchanged) | Full-text link provided; not bundled |
+| KernelSU-Next kernel code | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-3.0** (repo-level) | Integrated via patches, statically linked into the kernel. 65 new files (61 imported from KernelSU); 2 carry explicit SPDX (`pkg_observer.c` GPL-2.0, `scripts/min-tool-version.sh` GPL-2.0-only); the rest have no SPDX header and follow upstream GPL-3.0 |
+| SUSFS (susfs4ksu) kernel patches | [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | **GPL-3.0** (verified from upstream LICENSE) | Integrated with the KernelSU-Next commit, statically linked into the kernel |
+| susfs4ksu-module (userspace, optional) | [sidex15/susfs4ksu-module](https://github.com/sidex15/susfs4ksu-module) | AGPL-3.0 | **Not bundled, not distributed** — source reference only |
+| KernelSU-Next manager APK | [KernelSU-Next releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) | GPL-3.0 | Shipped inside the one-click package (unmodified upstream); the repo/Release itself holds no APK. GPL-3.0 full text (COPYING.GPL3 inside the zip) and a three-year source offer included; source = upstream tag v3.2.0 |
+| AOSP mkbootimg / unpack_bootimg | Android Open Source Project | Apache-2.0 | Build tools; not distributed |
+| Clang r563880c toolchain | Android (AOSP/SA9990 mirror) | Apache-2.0 + LLVM Exception | Build toolchain; not distributed |
+
+Notes:
+
+1. Original docs and scripts are GPL-2.0 (LICENSE). Upstream code in `patches/` keeps its original license (row 3+, mainly GPL-3.0); the GPL-3.0 full text is at [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt). Upstream copyright and SPDX headers in the patches are preserved untouched.
+2. This repo does not distribute the halcyon_dipper OTA zip, upstream kernel images, or any factory firmware — distribution links are provided for user convenience only.
+3. Licensing is layered and honest: original work is not silently re-licensed, and upstream code is not silently upgraded or downgraded. GPL-3.0 upstream code inside a GPL-2.0 codebase creates a known license tension (kernel base is GPL-2.0-only, upstream is GPL-3.0). This is an upstream reality; it is disclosed in README and cannot be eliminated by documentation.
+4. KernelSU-Next kernel code is integrated into the kernel via patches (statically linked in). The manager APK is distributed only inside the one-click package; the repo and Release carry no APK, only links.
+5. All upstream projects retain their original copyright and license declarations.
