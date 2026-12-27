@@ -80,7 +80,7 @@ This image is provided for learning and research; flash at your own risk.
 
 ## Source downloads
 
-The corresponding source is hosted right here — no need to wait for an Issues reply:
+The corresponding source is hosted right here — no need to wait for an Issues reply. Every R2 direct link also has a **repo backup** in the [source/](source/) directory (the large one is split into three parts; reassembly instructions in [source/README.txt](source/README.txt)) — if a link ever dies, the repo still has you covered:
 
 - Complete kernel source tree (the exact tree that produced boot.img, base + 21 patches merged): [kernel-source-full-tree.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/kernel-source-full-tree.tar.gz) (203M) — SHA-256 `85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d`
 - KernelSU-Next v3.2.0 source (corresponding source of the manager APK, GPL-3.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)

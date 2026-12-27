@@ -82,7 +82,7 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 
 ## 源码下载
 
-对应源码直接放这里,不用等 Issues 回复:
+对应源码直接放这里,不用等 Issues 回复。每个 R2 直链都配了**仓库备份**([source/](source/) 目录,大件拆三卷、拼回方法见 [source/README.txt](source/README.txt))——链接万一失效,仓库里照样拿得到:
 
 - 完整内核源码树(编出 boot.img 的那一棵,基座+21 补丁合流后): [kernel-source-full-tree.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/kernel-source-full-tree.tar.gz) (203M) — SHA-256 `85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d`
 - KernelSU-Next v3.2.0 源码(管理器 APK 的对应源码,GPL-3.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
