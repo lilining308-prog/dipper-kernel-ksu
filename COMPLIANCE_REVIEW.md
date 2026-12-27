@@ -1,5 +1,7 @@
 # 合规审查报告 / Compliance Review Report
 
+**中文** | [English](COMPLIANCE_REVIEW.en.md)
+
 **项目**:dipper-kernel-ksu(小米 8 dipper / Halcyon 17 内核级 root 补丁集 + boot 镜像)
 **审查方式**:独立第三方 AI 五轮互查 + 作者逐条实测整改
 **结项日期**:2026-12-27
@@ -56,13 +58,3 @@
 ① 修正 susfs 上游来源标注:内核补丁上游为 [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)(GPL-3.0,LICENSE 原文实测),与未内置、未分发的 AGPL-3.0 用户态模块 sidex15/susfs4ksu-module 明确区分。
 ② 增加许可兼容性风险披露:README 许可段明示 GPL-2.0-only 基座与 GPL-3.0 补丁静态并入存在社区兼容性争议,项目仅限个人学习研究、不提供商用,并声明不保证该合并分发方式在法律层面无争议。
 ③ 完整 ROM 合并包(含小米/高通专有固件)因无公开转发授权,已下架,仅自用留档;对外只提供 32M 一键包,内含自编译 boot.img 与上游原版 APK,不含任何厂商分区。
-
----
-
-## Abstract (English)
-
-Five review rounds are closed: license layering fixed (no silent relicensing), source offers completed (base commit, patches, build.sh, three-year GPL-2.0 §3(b) offer on both platforms), tags immutable, and all claims verified against real artifacts (SHA-256, patch counts, SPDX markers).
-
-Sixth-round addendum: (1) susfs source attribution corrected — the kernel patches come from gitlab.com/simonpunk/susfs4ksu (GPL-3.0), distinct from the undistributed AGPL-3.0 userspace module sidex15/susfs4ksu-module; (2) license compatibility risk disclosed — GPL-3.0 code is statically linked into a GPL-2.0-only kernel base, a combination the community considers disputed; this project is limited to personal learning/research, no commercial use, and does not claim the combination is legally uncontested; (3) the merged full-ROM package (containing proprietary vendor firmware) was taken offline because we have no permission to redistribute it — it is kept for personal use only; publicly we only ship the 32M one-click package (own kernel + unmodified upstream APK, no vendor partitions).
-
-The GPL-2.0-only / GPL-3.0 incompatibility is inherited from upstream and cannot be fixed by documentation. This project's position is disclosure, clear attribution, bounded scope, and full compliance obligations — not a claim of resolution.

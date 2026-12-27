@@ -1,5 +1,7 @@
 # dipper-kernel-ksu
 
+**中文** | [English](README.en.md)
+
 小米 8(dipper)在 Halcyon 17 上用的自编译内核,内置 KernelSU-Next v3.2.0(root)和 SUSFS v2.1.0(隐藏)。内核版本 4.19.325,非 GKI。
 
 Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
@@ -77,77 +79,3 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 二进制的对应源码就是上面的基座提交加补丁加 build.sh。按 GPL-2.0 §3(b),从最近一次发布起三年内,通过本仓库 Issues 可以免费索取完整源码,只收实际传递成本。
 
 本镜像仅供学习研究,刷机变砖自负。
-
----
-
-## English
-
-Self-compiled kernel for the Mi 8 (dipper) running Halcyon 17, with KernelSU-Next v3.2.0 (kernel-level root) and SUSFS v2.1.0 (hiding) built in. Kernel version 4.19.325, non-GKI.
-
-### Downloads
-
-One-click root package (pre-release, not yet tested):
-
-[MI8-dipper-root-oneclick.zip](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-root-oneclick.zip), 32M. Flash Halcyon first, then flash this from TWRP/OrangeFox — kernel and manager are done in one go. Notes:
-
-- Flash it with a custom recovery (TWRP/OrangeFox) only; the stock recovery rejects it.
-- For Halcyon 17.0 only. This is a 4.19 kernel, not 4.9.
-- Back up your stock boot.img first.
-- SHA-256: `1b704c222f06806e4ac9da8f0ee1386074873e8ed5de130825622cc20e68818b`
-- The zip bundles the unmodified upstream KernelSU-Next manager APK, distributed under GPL-3.0 with license text and a source offer included in the zip.
-
-The full ROM is not redistributed here: it contains proprietary Xiaomi/Qualcomm firmware that we have no permission to forward. Get it from the official [Halcyon builds page](https://get.hlcyn.org/builds/dipper).
-
-Flashing step by step takes three things:
-
-1. The ROM from the [official builds page](https://get.hlcyn.org/builds/dipper), or [direct download](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip)
-2. The kernel: `MI8-root-kernel-boot.img` from [Releases](../../releases), SHA-256 `cf4ec8e84bffe25f8b68450298740f75593db7f6c76bf48229657d06e781d6d9`
-3. The manager: [KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk). It must be v3.2.0 to match the kernel — other versions show "Kernel update required".
-
-The SUSFS module is optional: the hiding engine already runs in the kernel; install the module only to fine-tune hiding rules. Get it from [sidex15/susfs4ksu-module releases](https://github.com/sidex15/susfs4ksu-module/releases) (latest v1.5.2+_R28). Linked, not redistributed here.
-
-### Flashing
-
-Write the image to the boot partition from recovery — use your actual partition path:
-
-```sh
-adb push MI8-root-kernel-boot.img /tmp/boot.img
-adb shell dd if=/tmp/boot.img of=/dev/block/bootdevice/by-name/boot bs=1048576 conv=fsync
-adb shell head -c $(stat -c%s /tmp/boot.img) /dev/block/bootdevice/by-name/boot | sha256sum
-```
-
-The last line reads the partition back — only reboot once the hash matches. If it bricks, write your stock boot.img back the same way.
-
-### Building from source
-
-The base is [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845), lineage-23.2 branch, pinned to commit `2b66b1447c467c764a62fb555ad73f460d03d4a2`. Check it out, apply the 21 patches in `patches/` in order:
-
-```sh
-git am patches/*.patch
-```
-
-Then build with `build.sh`; Clang r563880c is the recommended toolchain. When packaging, include the stock cmdline (`configs/original-cmdline.txt`) — missing it means a bootloop. I learned that the hard way.
-
-### What changed in the merged ROM package (kept for the record)
-
-I once built a "full system + root" merged package on top of the official OTA (2026-12-27): only three changes, everything else byte-identical. Because the proprietary firmware in a full ROM cannot be publicly redistributed without permission, that merged package is kept for personal use only and is not distributed. The changes, for the record:
-
-1. `boot.img` replaced with the self-compiled root kernel (ramdisk and cmdline byte-identical to stock)
-2. Three lines appended to `META-INF/com/google/android/updater-script`, after all stock lines run: drop the manager APK to /sdcard/Download/ and prompt to install after boot
-3. Three files added: the KernelSU-Next manager APK (unmodified upstream), COPYING.GPL3, CHANGES-OTA.txt
-
-If you want to do the same yourself, follow those three changes — for personal use only; do not forward the modified package.
-
-### Test note
-
-The boot.img in Releases was flashed on a real device: it boots and root works. The screenshot below is from that test. (The "Kernel update required" bar in it is because the wrong manager version was installed at the time; with the matching manager it does not appear.)
-
-### License
-
-License notice: this project's kernel base is the Linux kernel, GPL-2.0-only; the built-in KernelSU-Next and susfs4ksu patch code is GPL-3.0 (statically linked into the kernel). There is a known license compatibility dispute in the community about statically combining GPL-3.0 code into a GPL-2.0-only kernel. This project is for personal learning and research only; commercial use is not offered; users acknowledge this license risk. All upstream copyright and license notices are preserved; for corresponding sources see the patches in this repo, the upstream links, and the source offer. This project does not claim the combined distribution is legally uncontested — if you cannot accept this risk, do not use or distribute this kernel.
-
-Original docs and scripts are GPL-2.0 (see LICENSE). Upstream code from KernelSU-Next and SUSFS in the patches keeps its GPL-3.0, without relicensing; full GPL-3.0 text at [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt), details in [THIRD_PARTY.md](THIRD_PARTY.md). Upstream copyright and SPDX headers are preserved untouched.
-
-The corresponding source of the binary is the base commit plus the patches plus build.sh. Under GPL-2.0 §3(b), for at least three years from the latest release the complete source can be requested for free (cost of transfer only) via this repo's Issues.
-
-This image is for personal learning and research only. Flash at your own risk.

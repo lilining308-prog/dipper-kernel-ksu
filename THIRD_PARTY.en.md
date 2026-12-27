@@ -1,0 +1,28 @@
+# Third-party components & compliance
+
+[中文](THIRD_PARTY.md) | **English**
+
+This repository (patches and scripts) is based on the following open-source projects and complies with their respective licenses:
+
+| Component | Source | License | Purpose |
+|---|---|---|---|
+| Linux kernel (Xiaomi sdm845 base) | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) | GPL-2.0 | Kernel source base (branch lineage-23.2) |
+| LineageOS kernel patches | LineageOS | GPL-2.0 | Contained in the base |
+| KernelSU-Next v3.2.0 | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-3.0** (repo-level). The patches add 65 new files (61 imported from KernelSU); only 2 carry explicit SPDX: `pkg_observer.c` (GPL-2.0, inside KernelSU) and `scripts/min-tool-version.sh` (GPL-2.0-only, kernel script); the rest have no SPDX header and follow upstream GPL-3.0 | Kernel-level root (porting commits, source-integrated into the kernel) |
+| SUSFS (susfs4ksu, kernel patches) | [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | **GPL-3.0** (verified from upstream LICENSE text) | Kernel-level hiding engine, integrated with the KernelSU-Next commit, statically compiled into the kernel |
+| susfs4ksu-module (userspace module, optional) | [sidex15/susfs4ksu-module](https://github.com/sidex15/susfs4ksu-module) | AGPL-3.0 | **Not built in, not distributed by this project** — source reference only |
+| KernelSU-Next manager APK | [KernelSU-Next/KernelSU-Next releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) | GPL-3.0 | **Distributed inside the one-click package (unmodified upstream)**; the repo/Release itself does not host the APK. Compliance for distribution: the zip includes the full GPL-3.0 text (file name COPYING.GPL3 inside the zip) and a three-year source offer (see CHANGES-OTA.txt in the zip); source = upstream tag v3.2.0 |
+| AOSP mkbootimg / unpack_bootimg | Android Open Source Project | Apache-2.0 | boot image packaging tools (not distributed with the repo) |
+| Clang r563880c toolchain | Android (AOSP/SA9990 mirror) | Apache-2.0 + LLVM Exception | Build toolchain (not distributed with the repo) |
+
+## Compliance
+
+1. The **original docs and scripts** of this repository are released under GPL-2.0, with LICENSE as the full text; the upstream code in `patches/` keeps its original license (see item 3, mainly GPL-3.0), and the full GPL-3.0 license text is included at [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt).
+2. The corresponding source of the kernel image (binary artifact) = the kernel base **pinned commit `2b66b1447c467c764a62fb555ad73f460d03d4a2`** (BayerischeMotorenWerke/android_kernel_xiaomi_sdm845, branch lineage-23.2) + all patches in this repository's `patches/` + `build.sh`. **GPL-2.0 §3(b) written offer**: for **at least three years** from the latest release, anyone requesting the complete corresponding source from this repository can obtain it for free via Issues (actual cost of transfer only, such as postage/media cost).
+3. **Layered licensing, honestly labeled**: LICENSE (GPL-2.0) applies to this repository's original docs and scripts; code in `patches/` originating from KernelSU-Next / SUSFS **keeps its upstream license GPL-3.0** (individual files explicitly stating GPL-2.0 follow their header declarations), with no downgrade claim. The compatibility question between upstream GPL-3.0 kernel code and a GPL-2.0-only kernel base is an upstream pre-existing situation; this repository only labels it honestly.
+4. **This repository and its artifacts contain no AGPL-3.0 code** (full text scan of all 21 patches: 0 AGPL occurrences; among the 65 new files only 2 carry explicit SPDX, **both in the GPL-2.0 family, the rest header-less files follow upstream GPL-3.0** — consistent with item 3). The AGPL-3.0 susfs4ksu userspace module is neither integrated into the kernel nor distributed with the repo/Release.
+
+## Disclaimer
+
+Flashing custom kernels carries risk; a bricked device is your own responsibility. Always back up the stock boot.img and verify its hash first. This image is for learning and research only.
+Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. For educational use only.
