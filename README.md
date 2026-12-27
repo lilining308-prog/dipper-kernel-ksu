@@ -1,0 +1,70 @@
+# dipper-kernel-ksu
+
+小米8(dipper)Halcyon 17 内核级 root:自编译内核 + KernelSU-Next + SUSFS 隐藏
+
+Mi 8 (dipper) kernel for Halcyon 17 with built-in KernelSU-Next root and SUSFS hiding.
+
+---
+
+## 中文
+
+### 这是什么
+
+给刷了 **Halcyon 17.0 (Calla Lily)** 的小米8(dipper)编译的内核镜像,内核内置:
+
+- **KernelSU-Next v3.2.0** 内核级 root(非 GKI 老内核只能源码集成,没有通用刷入方案)
+- **SUSFS v2.1.0** 内核级隐藏引擎(普通 root 检测器不可见)
+
+### 产物(Releases)
+
+- `MI8-root内核-boot.img` — 编译好的 boot 镜像,**唯一产物**
+  - SHA-256: `cf4ec8e84bffe25f8b684502...`(完整值见 Release 说明)
+
+### 刷入方法
+
+1. 手机进**恢复模式**(音量加 + 电源键)
+2. 把镜像推入并写入 boot 分区(以实际分区为准):
+
+```sh
+adb push MI8-root内核-boot.img /tmp/boot.img
+adb shell dd if=/tmp/boot.img of=/dev/block/bootdevice/by-name/boot bs=1048576 conv=fsync
+adb shell head -c $(stat -c%s /tmp/boot.img) /dev/block/bootdevice/by-name/boot | sha256sum  # 回读校验
+```
+
+3. 重启。**兜底**:务必先备份原厂 boot.img(哈希校验收口),变砖时同法写回即可。
+
+### 配套管理器
+
+KernelSU-Next 管理器(**必须用 v3.2.0**,与内核版本配对,否则提示 "Kernel update required"):
+
+- 上游下载: <https://github.com/KernelSU-Next/KernelSU-Next/releases>
+- 协议:GPL-3.0(本仓库仅分发说明,不内置该 APK)
+
+### 从源码复现
+
+1. 获取内核基座(见 THIRD_PARTY.md 的上游链接),检出对应分支
+2. 按序号应用 `patches/` 目录下的全部补丁:
+
+```sh
+git am patches/*.patch
+```
+
+3. 用 `build.sh` 编译(工具链建议 Clang r563880c),打包时**务必带原厂 cmdline**(见 `configs/original-cmdline.txt`)——漏掉它会导致无限重启(实战教训)
+
+---
+
+## English
+
+Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3.2.0** (kernel-level root, source-integrated for this non-GKI 4.19 kernel) and **SUSFS v2.1.0** (kernel-level hiding).
+
+- **Artifact**: `MI8-root内核-boot.img` (the only deliverable, see Releases)
+- **Flash** it to the `boot` partition from recovery (keep a stock boot.img backup for rescue)
+- **Manager**: KernelSU-Next **v3.2.0** from [upstream releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) (GPL-3.0, not bundled here)
+- **Reproduce**: base kernel (see THIRD_PARTY.md) + `git am patches/*.patch` + `build.sh`
+- ⚠️ When repacking the boot image, **always include the original cmdline** (`configs/original-cmdline.txt`), or the device will bootloop.
+
+## 许可 / License
+
+本仓库内容(补丁、脚本、文档):**GPL-2.0**(见 LICENSE),与 Linux 内核一致。
+
+第三方组件声明见 [THIRD_PARTY.md](THIRD_PARTY.md)。

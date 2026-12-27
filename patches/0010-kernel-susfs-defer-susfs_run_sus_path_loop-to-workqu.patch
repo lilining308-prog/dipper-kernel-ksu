@@ -1,0 +1,60 @@
+From 21f2db3ccea0f25fa5144a04090d6025e9d3e769 Mon Sep 17 00:00:00 2001
+From: sidex15 <24408329+sidex15@users.noreply.github.com>
+Date: Sun, 3 May 2026 23:33:16 +0800
+Subject: [PATCH 10/21] kernel: susfs: defer susfs_run_sus_path_loop() to
+ workqueue
+
+- The more paths added to sus_path_loop, the longer it takes to re-flag each sus paths, if we doing it after "do_umount:" in the same thread, it will block and hence the risk of exposing to time side channel attack. However, re-flagging all sus paths is not a critical task after all, so to address this issue we can defer susfs_run_sus_path_loop() to a workqueue and let the background kernel worker thread to do the job for us.
+
+Change-Id: I4c4355b89d9dbf3db39b041d997fe1de852955d3
+---
+ drivers/kernelsu/hook/setuid_hook.c | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/kernelsu/hook/setuid_hook.c b/drivers/kernelsu/hook/setuid_hook.c
+index dceb4d5c3471..e9ff9f9693d2 100644
+--- a/drivers/kernelsu/hook/setuid_hook.c
++++ b/drivers/kernelsu/hook/setuid_hook.c
+@@ -31,7 +31,6 @@
+ #endif // #ifdef CONFIG_KSU_SUSFS
+ 
+ extern void disable_seccomp(struct task_struct *tsk);
+-
+ #ifdef CONFIG_KSU_SUSFS
+ static inline bool is_zygote_isolated_service_uid(uid_t uid)
+ {
+@@ -47,10 +46,7 @@ static inline bool is_zygote_normal_app_uid(uid_t uid)
+ 
+ extern u32 susfs_zygote_sid;
+ extern struct cred *ksu_cred;
+-
+-#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+-extern void susfs_run_sus_path_loop(void);
+-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
++extern struct work_struct susfs_extra_works;
+ 
+ struct susfs_handle_setuid_tw {
+     struct callback_head cb;
+@@ -61,10 +57,6 @@ static void susfs_handle_setuid_tw_func(struct callback_head *cb)
+     struct susfs_handle_setuid_tw *tw = container_of(cb, struct susfs_handle_setuid_tw, cb);
+     const struct cred *saved = override_creds(ksu_cred);
+ 
+-#ifdef CONFIG_KSU_SUSFS_SUS_PATH
+-    susfs_run_sus_path_loop();
+-#endif // #ifdef CONFIG_KSU_SUSFS_SUS_PATH
+-
+     revert_creds(saved);
+     kfree(tw);
+ }
+@@ -73,6 +65,8 @@ static void ksu_handle_extra_susfs_work(void)
+ {
+     struct susfs_handle_setuid_tw *tw = kzalloc(sizeof(*tw), GFP_ATOMIC);
+ 
++    schedule_work(&susfs_extra_works);
++
+     if (!tw) {
+         pr_err("susfs: No enough memory\n");
+         return;
+-- 
+2.56.1
+

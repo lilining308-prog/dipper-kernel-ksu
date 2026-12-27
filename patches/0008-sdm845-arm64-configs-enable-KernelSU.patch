@@ -1,0 +1,29 @@
+From 84a556751c707d1c220b8bfed285844c186634d6 Mon Sep 17 00:00:00 2001
+From: Aditya Eka Pranata <aepranata@gmail.com>
+Date: Wed, 29 Apr 2026 05:21:29 +0700
+Subject: [PATCH 08/21] sdm845: arm64: configs: enable KernelSU
+
+Enable CONFIG_KSU in defconfig to build KernelSU support by default.
+
+This ensures KernelSU is included in kernel builds for the device
+without requiring manual configuration.
+
+Change-Id: I0d15479268baf39f2eddffe188faf308aa407302
+---
+ arch/arm64/configs/vendor/xiaomi/sdm845-common.config | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/arch/arm64/configs/vendor/xiaomi/sdm845-common.config b/arch/arm64/configs/vendor/xiaomi/sdm845-common.config
+index 69c7b24c242d..719bf383007d 100644
+--- a/arch/arm64/configs/vendor/xiaomi/sdm845-common.config
++++ b/arch/arm64/configs/vendor/xiaomi/sdm845-common.config
+@@ -51,3 +51,6 @@ CONFIG_NLS_UTF8=y
+ 
+ # CC_WERROR
+ # CONFIG_CC_WERROR is not set
++
++# KernelSU
++CONFIG_KSU=y
+-- 
+2.56.1
+

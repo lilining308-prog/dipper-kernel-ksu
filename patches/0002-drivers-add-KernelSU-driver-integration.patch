@@ -1,0 +1,43 @@
+From 0d65780bbd962f420d1e5492a2c328b57e6ba6f9 Mon Sep 17 00:00:00 2001
+From: Aditya Eka Pranata <aepranata@gmail.com>
+Date: Tue, 28 Apr 2026 22:18:12 +0700
+Subject: [PATCH 02/21] drivers: add KernelSU driver integration
+
+Register the KernelSU driver in the kernel build system by adding its
+Kconfig and Makefile entries under the drivers tree.
+
+This allows KernelSU to be configured through menuconfig and built as
+part of the normal kernel driver flow when CONFIG_KSU is enabled,
+keeping integration clean and consistent with other kernel drivers.
+
+Change-Id: I1070908915361dc71230f0b46914cd1cd88e30a7
+---
+ drivers/Kconfig  | 2 ++
+ drivers/Makefile | 3 +--
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/Kconfig b/drivers/Kconfig
+index 58a123fad75e..95aa42002f75 100644
+--- a/drivers/Kconfig
++++ b/drivers/Kconfig
+@@ -236,4 +236,6 @@ source "drivers/halls/Kconfig"
+ source "drivers/gpu/msm/Kconfig"
+ 
+ source "drivers/energy_model/Kconfig"
++
++source "drivers/kernelsu/Kconfig"
+ endmenu
+diff --git a/drivers/Makefile b/drivers/Makefile
+index dc936ee269be..faea05972e37 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -192,5 +192,4 @@ obj-$(CONFIG_UNISYS_VISORBUS)	+= visorbus/
+ obj-$(CONFIG_SIOX)		+= siox/
+ obj-$(CONFIG_GNSS)		+= gnss/
+ obj-$(CONFIG_SENSORS_SSC)	+= sensors/
+-obj-$(CONFIG_BCM_GPS_SPI_DRIVER) += gps/
+-obj-$(CONFIG_HALLS)		+= halls/
++obj-$(CONFIG_KSU)		+= kernelsu/
+-- 
+2.56.1
+

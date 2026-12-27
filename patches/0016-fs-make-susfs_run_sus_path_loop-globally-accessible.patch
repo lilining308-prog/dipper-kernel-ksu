@@ -1,0 +1,32 @@
+From 7e2283616f745b00bbd0129452878da234ddc0bc Mon Sep 17 00:00:00 2001
+From: Aditya Eka Pranata <aepranata@gmail.com>
+Date: Mon, 1 Jun 2026 07:13:51 +0700
+Subject: [PATCH 16/21] fs: make susfs_run_sus_path_loop() globally accessible
+
+Drop the static qualifier from susfs_run_sus_path_loop()
+so it can be invoked from other SUSFS modules.
+
+This enables external callers to rescan and update cached
+inode information for registered suspicious paths.
+
+Change-Id: I6afe1aea84d3f6ff5067a82ce51af9ab3193343c
+---
+ fs/susfs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/susfs.c b/fs/susfs.c
+index ec7189ecee7d..6958202eadb0 100644
+--- a/fs/susfs.c
++++ b/fs/susfs.c
+@@ -132,7 +132,7 @@ void susfs_add_sus_path_loop(void __user **user_info) {
+ 	SUSFS_LOGI("CMD_SUSFS_ADD_SUS_PATH_LOOP -> ret: %d\n", info.err);
+ }
+ 
+-static void susfs_run_sus_path_loop(void) {
++void susfs_run_sus_path_loop(void) {
+ 	struct st_susfs_sus_path_list *cursor = NULL;
+ 	struct path path;
+ 	struct inode *inode;
+-- 
+2.56.1
+

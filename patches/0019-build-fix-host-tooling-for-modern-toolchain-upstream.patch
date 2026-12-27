@@ -1,0 +1,125 @@
+From baa29fe068760ec9beb77932d98cf41aeac0fec3 Mon Sep 17 00:00:00 2001
+From: lilining308 <lilining308@gmail.com>
+Date: Sat, 26 Dec 2026 16:43:50 +0800
+Subject: [PATCH 19/21] build: fix host tooling for modern toolchain
+ (upstream-style)
+
+- extract-cert: drop removed OpenSSL ENGINE API (PKCS#11 path)
+- min-tool-version.sh: restore missing upstream script
+---
+ scripts/extract-cert.c      | 38 ++++++--------------------------
+ scripts/min-tool-version.sh | 43 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 49 insertions(+), 32 deletions(-)
+ create mode 100755 scripts/min-tool-version.sh
+
+diff --git a/scripts/extract-cert.c b/scripts/extract-cert.c
+index 68f73787d761..dcd6b5dd7bd2 100644
+--- a/scripts/extract-cert.c
++++ b/scripts/extract-cert.c
+@@ -21,14 +21,13 @@
+ #include <openssl/bio.h>
+ #include <openssl/pem.h>
+ #include <openssl/err.h>
+-#include <openssl/engine.h>
+-
++#ifdef OPENSSL_IS_BORINGSSL
++#else
+ /*
+- * OpenSSL 3.0 deprecates the OpenSSL's ENGINE API.
+- *
+- * Remove this if/when that API is no longer used
++ * OpenSSL 3.x removed the ENGINE API; PKCS#11 extraction is unsupported here.
++ * (Same approach as upstream Linux: drop ENGINE API usage.)
+  */
+-#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
++#endif
+ 
+ #define PKEY_ID_PKCS7 2
+ 
+@@ -121,33 +120,8 @@ int main(int argc, char **argv)
+ 		fclose(f);
+ 		exit(0);
+ 	} else if (!strncmp(cert_src, "pkcs11:", 7)) {
+-#ifdef OPENSSL_IS_BORINGSSL
+-		ERR(1, "BoringSSL does not support extracting from PKCS#11");
++		ERR(1, "PKCS#11 extraction unsupported (OpenSSL ENGINE API removed)");
+ 		exit(1);
+-#else
+-		ENGINE *e;
+-		struct {
+-			const char *cert_id;
+-			X509 *cert;
+-		} parms;
+-
+-		parms.cert_id = cert_src;
+-		parms.cert = NULL;
+-
+-		ENGINE_load_builtin_engines();
+-		drain_openssl_errors();
+-		e = ENGINE_by_id("pkcs11");
+-		ERR(!e, "Load PKCS#11 ENGINE");
+-		if (ENGINE_init(e))
+-			drain_openssl_errors();
+-		else
+-			ERR(1, "ENGINE_init");
+-		if (key_pass)
+-			ERR(!ENGINE_ctrl_cmd_string(e, "PIN", key_pass, 0), "Set PKCS#11 PIN");
+-		ENGINE_ctrl_cmd(e, "LOAD_CERT_CTRL", 0, &parms, NULL, 1);
+-		ERR(!parms.cert, "Get X.509 from PKCS#11");
+-		write_cert(parms.cert);
+-#endif
+ 	} else {
+ 		BIO *b;
+ 		X509 *x509;
+diff --git a/scripts/min-tool-version.sh b/scripts/min-tool-version.sh
+new file mode 100755
+index 000000000000..201bccfbc678
+--- /dev/null
++++ b/scripts/min-tool-version.sh
+@@ -0,0 +1,43 @@
++#!/bin/sh
++# SPDX-License-Identifier: GPL-2.0-only
++#
++# Print the minimum supported version of the given tool.
++# When you raise the minimum version, please update
++# Documentation/process/changes.rst as well.
++
++set -e
++
++if [ $# != 1 ]; then
++	echo "Usage: $0 toolname" >&2
++	exit 1
++fi
++
++case "$1" in
++binutils)
++	echo 2.23.0
++	;;
++gcc)
++	echo 5.1.0
++	;;
++icc)
++	# temporary
++	echo 16.0.3
++	;;
++llvm)
++	if [ "$SRCARCH" = s390 ]; then
++		echo 15.0.0
++	else
++		echo 11.0.0
++	fi
++	;;
++rustc)
++	echo 1.62.0
++	;;
++bindgen)
++	echo 0.56.0
++	;;
++*)
++	echo "$1: unknown tool" >&2
++	exit 1
++	;;
++esac
+-- 
+2.56.1
+

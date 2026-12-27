@@ -1,0 +1,38 @@
+From a018da3fcdc84d7168a929ce0e1bc52b74f936f9 Mon Sep 17 00:00:00 2001
+From: ShevT <evgeny.shishkov@gmail.com>
+Date: Mon, 3 Jun 2024 12:05:37 +0300
+Subject: [PATCH 07/21] devpts: KernelSU: Fix: Failed to execute pm in terminal
+
+Change-Id: I2204e9a3939969385b5e6b127bbfa3c74a13f4db
+---
+ fs/devpts/inode.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/devpts/inode.c b/fs/devpts/inode.c
+index 553a3f3300ae..f1bb2e908fc6 100644
+--- a/fs/devpts/inode.c
++++ b/fs/devpts/inode.c
+@@ -599,6 +599,10 @@ struct dentry *devpts_pty_new(struct pts_fs_info *fsi, int index, void *priv)
+ 	return dentry;
+ }
+ 
++#ifdef CONFIG_KSU
++extern int ksu_handle_devpts(struct inode*);
++#endif
++
+ /**
+  * devpts_get_priv -- get private data for a slave
+  * @pts_inode: inode of the slave
+@@ -607,6 +611,9 @@ struct dentry *devpts_pty_new(struct pts_fs_info *fsi, int index, void *priv)
+  */
+ void *devpts_get_priv(struct dentry *dentry)
+ {
++#ifdef CONFIG_KSU
++	ksu_handle_devpts(dentry->d_inode);
++#endif
+ 	if (dentry->d_sb->s_magic != DEVPTS_SUPER_MAGIC)
+ 		return NULL;
+ 	return dentry->d_fsdata;
+-- 
+2.56.1
+

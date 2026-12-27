@@ -1,0 +1,33 @@
+From 5ae9decff4641dfa77dca09a518010fb73674bb2 Mon Sep 17 00:00:00 2001
+From: lilining308 <lilining308@gmail.com>
+Date: Sat, 26 Dec 2026 19:49:13 +0800
+Subject: [PATCH 21/21] kernelsu: add seccomp filter_count tracking (applied by
+ KSU build)
+
+---
+ include/linux/seccomp.h | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/include/linux/seccomp.h b/include/linux/seccomp.h
+index e5320f6c8654..e77f7b4f39ca 100644
+--- a/include/linux/seccomp.h
++++ b/include/linux/seccomp.h
+@@ -11,6 +11,7 @@
+ #ifdef CONFIG_SECCOMP
+ 
+ #include <linux/thread_info.h>
++#include <linux/atomic.h>
+ #include <asm/seccomp.h>
+ 
+ struct seccomp_filter;
+@@ -27,6 +28,7 @@ struct seccomp_filter;
+  */
+ struct seccomp {
+ 	int mode;
++	atomic_t filter_count;
+ 	struct seccomp_filter *filter;
+ };
+ 
+-- 
+2.56.1
+

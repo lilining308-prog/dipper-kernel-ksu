@@ -1,0 +1,83 @@
+From f763f91c23d0ee1435081c2a637c53efd963a053 Mon Sep 17 00:00:00 2001
+From: chiteroman <98092901+chiteroman@users.noreply.github.com>
+Date: Fri, 8 Mar 2024 01:56:05 +0100
+Subject: [PATCH 06/21] BACKPORT: fs: path_umount for KernelSu
+
+Change-Id: Idfbf7c1bb377f51f03c5243718c207f662057218
+---
+ fs/internal.h  |  1 +
+ fs/namespace.c | 46 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+)
+
+diff --git a/fs/internal.h b/fs/internal.h
+index c02439a5d2d1..86ccac4a6ac4 100644
+--- a/fs/internal.h
++++ b/fs/internal.h
+@@ -86,6 +86,7 @@ extern int finish_automount(struct vfsmount *, struct path *);
+ extern int sb_prepare_remount_readonly(struct super_block *);
+ 
+ extern void __init mnt_init(void);
++int path_umount(struct path *path, int flags);
+ 
+ extern int __mnt_want_write_file(struct file *);
+ extern void __mnt_drop_write_file(struct file *);
+diff --git a/fs/namespace.c b/fs/namespace.c
+index 4a69b910710f..4dc65ccd5c76 100644
+--- a/fs/namespace.c
++++ b/fs/namespace.c
+@@ -1696,6 +1696,52 @@ static inline bool may_mandlock(void)
+ }
+ #endif
+ 
++/**
++ * path_mounted - check whether path is mounted
++ * @path: path to check
++ *
++ * Determine whether @path refers to the root of a mount.
++ *
++ * Return: true if @path is the root of a mount, false if not.
++ */
++static inline bool path_mounted(const struct path *path)
++{
++	return path->mnt->mnt_root == path->dentry;
++}
++
++static int can_umount(const struct path *path, int flags)
++{
++	struct mount *mnt = real_mount(path->mnt);
++
++	if (!may_mount())
++		return -EPERM;
++	if (!path_mounted(path))
++		return -EINVAL;
++	if (!check_mnt(mnt))
++		return -EINVAL;
++	if (mnt->mnt.mnt_flags & MNT_LOCKED) /* Check optimistically */
++		return -EINVAL;
++	if (flags & MNT_FORCE && !capable(CAP_SYS_ADMIN))
++		return -EPERM;
++	return 0;
++}
++
++// caller is responsible for flags being sane
++int path_umount(struct path *path, int flags)
++{
++	struct mount *mnt = real_mount(path->mnt);
++	int ret;
++
++	ret = can_umount(path, flags);
++	if (!ret)
++		ret = do_umount(mnt, flags);
++
++	/* we mustn't call path_put() as that would clear mnt_expiry_mark */
++	dput(path->dentry);
++	mntput_no_expire(mnt);
++	return ret;
++}
++
+ /*
+  * Now umount can handle mount points as well as block devices.
+  * This is important for filesystems which use unnamed block devices.
+-- 
+2.56.1
+
