@@ -8,6 +8,14 @@ Mi 8 (dipper) kernel for Halcyon 17 with built-in KernelSU-Next root and SUSFS h
 
 ## 中文
 
+### 📦 开箱三件套(从零到 root 全流程下载)
+
+| # | 东西 | 去哪下 | 说明 |
+|---|---|---|---|
+| 1 | **刷机包(基底 ROM)** | **<https://get.hlcyn.org/builds/dipper>** | Halcyon 官方构建站(dipper 专页,有 GMS / vanilla 变体),先刷这个 |
+| 2 | **root 内核** | 本仓库 [Releases](../../releases) | `MI8-root-kernel-boot.img`,刷完 ROM 再刷它 |
+| 3 | **管理器 v3.2.0** | **[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)** | 必须 v3.2.0 配对版,装手机里管 root |
+
 ### 这是什么
 
 给刷了 **Halcyon 17.0 (Calla Lily)** 的小米8(dipper)编译的内核镜像,内核内置:
@@ -37,7 +45,8 @@ adb shell head -c $(stat -c%s /tmp/boot.img) /dev/block/bootdevice/by-name/boot 
 
 KernelSU-Next 管理器(**必须用 v3.2.0**,与内核版本配对,否则提示 "Kernel update required"):
 
-- 上游下载: <https://github.com/KernelSU-Next/KernelSU-Next/releases>
+- **直链下载(v3.2.0 配对版)**: [KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)
+- 全部版本(上游): <https://github.com/KernelSU-Next/KernelSU-Next/releases>
 - 协议:GPL-3.0(本仓库仅分发说明,不内置该 APK)
 
 ### 从源码复现
@@ -54,6 +63,8 @@ git am patches/*.patch
 ---
 
 ## English
+
+**Get everything**: base ROM at <https://get.hlcyn.org/builds/dipper> (Halcyon official builds) → flash this kernel from [Releases](../../releases) → install manager [v3.2.0 APK](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk).
 
 Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3.2.0** (kernel-level root, source-integrated for this non-GKI 4.19 kernel) and **SUSFS v2.1.0** (kernel-level hiding).
 
