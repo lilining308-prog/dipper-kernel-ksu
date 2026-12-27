@@ -54,7 +54,7 @@ git am patches/*.patch
 
 1. `boot.img` 换成自编译的 root 内核(里面的 ramdisk 和 cmdline 跟官方逐字节一致)
 2. `META-INF/com/google/android/updater-script` 末尾追加三行,官方原有各行没改:释放管理器 APK 到 /sdcard/Download/ 并提示开机安装
-3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、LICENSES/GPL-3.0.txt、CHANGES-OTA.txt(改动清单)
+3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、COPYING.GPL3、CHANGES-OTA.txt(改动清单)
 
 想自己动手做同样事情的,照这三处改就行。
 
