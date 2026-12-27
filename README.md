@@ -6,21 +6,23 @@ Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
 
 ## 下载
 
-一键安装包(预发布,未经实测):
+一键 root 包(预发布,未经实测):
 
-[MI8-dipper-Halcyon17-Root-OTA.zip](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-Halcyon17-Root-OTA.zip) ,2.36G。里面是完整系统加 root,刷完开机装个管理器就完事。注意几点:
+[MI8-dipper-root-oneclick.zip](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-root-oneclick.zip) ,32M。刷完 Halcyon 之后用 TWRP 或 OrangeFox 刷这个,内核和管理器就位。注意几点:
 
-- 只能用 TWRP 或 OrangeFox 刷,官方 recovery 会拒收(包改过,没有官方签名)
+- 只能用第三方 recovery(TWRP/OrangeFox)刷,官方 recovery 不认
 - 只适用于 Halcyon 17.0,内核是 4.19 的,不是 4.9
-- 刷之前手机固件得是 Android 10 的 MIUI 底包,不然脚本会拦住不让刷
 - 刷之前把原厂 boot.img 备份好
-- SHA-256: `e3397c45535915b4c35854210987a7bc53ba3a18884d20d15800b8239a3337ee`
+- SHA-256: `1b704c222f06806e4ac9da8f0ee1386074873e8ed5de130825622cc20e68818b`
+- 包里带了 KernelSU-Next 管理器 APK(上游原版),按 GPL-3.0 分发,包内附许可全文和源码要约
+
+完整 ROM 请到 [Halcyon 官方构建站](https://get.hlcyn.org/builds/dipper) 下载。官方包里含小米/高通的私有固件,没有授权我们不公开转发,只给官方链接。
 
 分步刷的话需要三样东西:
 
 1. ROM,去 [Halcyon 官方构建站](https://get.hlcyn.org/builds/dipper) 拿,[这里也可以直接下](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip)
 2. 内核,[Releases](../../releases) 里的 `MI8-root-kernel-boot.img`,SHA-256 `cf4ec8e84bffe25f8b68450298740f75593db7f6c76bf48229657d06e781d6d9`
-3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。版本必须是 v3.2.0,跟内核配对,换了别的会提示 Kernel update required。这个 APK 是上游的,GPL-3.0,本仓库不分发
+3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。版本必须是 v3.2.0,跟内核配对,换了别的会提示 Kernel update required。这个 APK 是上游原版,GPL-3.0。仓库和 Release 里不放它,但一键安装包里带了它的原版,并按 GPL-3.0 在包内附了许可证全文和源码要约(见包内 CHANGES-OTA.txt)
 
 SUSFS 模块,想调隐藏细节(伪装 uname、隐藏挂载和内存映射这些)才需要装,不装的话隐藏引擎也在内核里跑着。去 [sidex15/susfs4ksu-module 的发布页](https://github.com/sidex15/susfs4ksu-module/releases) 下,当前最新是 v1.5.2+_R28。AGPL-3.0,同样只给链接。
 
@@ -46,6 +48,16 @@ git am patches/*.patch
 
 然后用 `build.sh` 编,工具链建议 Clang r563880c。打包的时候记得带上原厂 cmdline(`configs/original-cmdline.txt`),漏了会无限重启,这个坑我自己踩过。
 
+## 改动说明
+
+之前自己做过一个"完整系统加 root"的合并包:在官方包(ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip)基础上改,2026-12-27 动工,只动三处,其余文件逐字节没碰。因为完整 ROM 里的厂商固件没有公开转发的授权,这个合并包只自用留档、不公开分发,改动点留个底:
+
+1. `boot.img` 换成自编译的 root 内核(里面的 ramdisk 和 cmdline 跟官方逐字节一致)
+2. `META-INF/com/google/android/updater-script` 末尾追加三行,官方原有各行没改:释放管理器 APK 到 /sdcard/Download/ 并提示开机安装
+3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、COPYING.GPL3、CHANGES-OTA.txt(改动清单)
+
+想自己动手做同样事情的,照这三处改就行。
+
 ## 实测
 
 Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当时管理器的截图。(截图里的 "Kernel update required" 是当时管理器版本装错了,如果你装的是对应版本的管理器,就不会有这个报错。)
@@ -54,7 +66,7 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 
 ## 许可
 
-原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。
+原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,GPL-3.0 许可证全文见 COPYING.GPL3,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。补丁中上游原有的版权和 SPDX 注释原样保留,没有删改。
 
 二进制的对应源码就是上面的基座提交加补丁加 build.sh。按 GPL-2.0 §3(b),从最近一次发布起三年内,通过本仓库 Issues 可以免费索取完整源码,只收实际传递成本。
 

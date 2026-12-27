@@ -1,0 +1,32 @@
+MI8-dipper-Halcyon17-Root-OTA.zip 改动说明
+==========================================
+基础:Halcyon 官方包 ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip
+改动日期:2026-12-27
+改动人:lilining308 (github.com/lilining308-prog)
+
+相对官方包,本包只做了三处改动,其余文件逐字节未动:
+
+1. boot.img
+   替换为自编译的 root 内核(27,244,544 字节,原官方 67,092,480 字节)。
+   内置 KernelSU-Next v3.2.0(内核级 root)与 SUSFS v2.1.0(隐藏)。
+   内含的 ramdisk 与官方逐字节一致,cmdline 与官方一致。
+   源码:见本包所在仓库的 patches/ 与 build.sh,基座提交 2b66b1447c467c764a62fb555ad73f460d03d4a2。
+
+2. META-INF/com/google/android/updater-script
+   末尾追加三行(放在官方流程全部执行完之后):
+   - 提示预装管理器
+   - 把 KernelSU-Next-v3.2.0.apk 释放到 /sdcard/Download/
+   - 提示开机后安装
+   官方原有各行一字未改。
+
+3. 新增文件
+   - KernelSU-Next-v3.2.0.apk(管理器,上游原版未修改,GPL-3.0)
+   - COPYING.GPL3(GPL-3.0 许可证全文)
+   - CHANGES-OTA.txt(本文件)
+
+许可
+----
+官方包原有内容:按 Halcyon / LineageOS 上游许可(GPL-2.0 系)。
+自编译内核:GPL-2.0(内含上游 GPL-3.0 代码,见 COPYING.GPL3 与仓库 THIRD_PARTY.md)。
+KernelSU-Next 管理器 APK:GPL-3.0,对应源码 https://github.com/KernelSU-Next/KernelSU-Next 标签 v3.2.0。
+按 GPL-3.0,自本包发布之日起至少三年内,可通过本包所在仓库的 Issues 免费索取上述 APK 的对应源码(仅收实际传递成本)。
