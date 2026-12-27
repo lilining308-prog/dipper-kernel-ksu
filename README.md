@@ -14,6 +14,7 @@ Mi 8 (dipper) kernel for Halcyon 17 with built-in KernelSU-Next root and SUSFS h
 
 - **[MI8-dipper-Halcyon17-Root-OTA.zip(2.36G,一键直下)](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-Halcyon17-Root-OTA.zip)** —— 一个包 = Halcyon 17 完整系统 + 内核级 root(含管理器 APK 自动放置)
 - 📌 适配:**小米 8(dipper),内核版本 4.19(非 GKI)——注意不是 4.9 内核**,且仅限 Halcyon 17.0
+- 📌 前置条件:手机**固件底包为 Android 10 MIUI**(官方包内置固件校验,不满足会拒绝刷入;系统本身是 Android 17)
 - ⚠️ **只能用 TWRP / OrangeFox 刷入**(包被修改过、无官方签名,官方 recovery 会拒收)
 - SHA-256:`e3397c45535915b4c35854210987a7bc53ba3a18884d20d15800b8239a3337ee`(本地实测)
 
