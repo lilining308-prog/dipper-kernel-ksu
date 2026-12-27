@@ -51,13 +51,18 @@ adb shell head -c $(stat -c%s /tmp/boot.img) /dev/block/bootdevice/by-name/boot 
 
 3. 重启。**兜底**:务必先备份原厂 boot.img(哈希校验收口),变砖时同法写回即可。
 
-### 配套管理器
+### 配套管理器与模块
 
 KernelSU-Next 管理器(**必须用 v3.2.0**,与内核版本配对,否则提示 "Kernel update required"):
 
 - **直链下载(v3.2.0 配对版)**: [KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)
 - 全部版本(上游): <https://github.com/KernelSU-Next/KernelSU-Next/releases>
 - 协议:GPL-3.0(本仓库仅分发说明,不内置该 APK)
+
+**SUSFS 配置模块(susfs4ksu)**——隐藏引擎已在内核内置;要**细化隐藏规则**(伪装 uname/cmdline、隐藏挂载与内存映射等)需安装此模块:
+
+- 下载(上游发布页,当前最新 **v1.5.2+_R28**,文件 `ksu_module_susfs_1.5.2+.zip`): <https://github.com/sidex15/susfs4ksu-module/releases>
+- 协议:AGPL-3.0(本仓库**仅提供链接,不分发**该模块;详见 THIRD_PARTY.md)
 
 ### 从源码复现
 
@@ -81,6 +86,7 @@ Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3
 - **Artifact**: `MI8-root内核-boot.img` (the only deliverable, see Releases)
 - **Flash** it to the `boot` partition from recovery (keep a stock boot.img backup for rescue)
 - **Manager**: KernelSU-Next **v3.2.0** from [upstream releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) (GPL-3.0, not bundled here)
+- **SUSFS config module (susfs4ksu)**: the hiding engine is built into the kernel; install this module only to fine-tune hiding rules — get it from the [upstream releases](https://github.com/sidex15/susfs4ksu-module/releases) (latest **v1.5.2+_R28**, AGPL-3.0, linked but not redistributed here)
 - **Reproduce**: base kernel (see THIRD_PARTY.md) + `git am patches/*.patch` + `build.sh`
 - ⚠️ When repacking the boot image, **always include the original cmdline** (`configs/original-cmdline.txt`), or the device will bootloop.
 
