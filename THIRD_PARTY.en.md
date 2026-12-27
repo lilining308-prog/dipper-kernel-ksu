@@ -25,4 +25,4 @@ This repository (patches and scripts) is based on the following open-source proj
 ## Disclaimer
 
 Flashing custom kernels carries risk; a bricked device is your own responsibility. Always back up the stock boot.img and verify its hash first. This image is for learning and research only.
-Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. For educational use only.
+Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. Provided for educational use.

@@ -13,7 +13,7 @@ One-click root package (pre-release, not yet tested):
 - Flash it with a custom recovery (TWRP/OrangeFox) only; the stock recovery rejects it.
 - For Halcyon 17.0 only. This is a 4.19 kernel, not 4.9.
 - Back up your stock boot.img first.
-- SHA-256: `1b704c222f06806e4ac9da8f0ee1386074873e8ed5de130825622cc20e68818b`
+- SHA-256: `bbf87a49c9a491d041eb924b8951f9f557bb90426e9407d2283bba5a62ed2d3b`
 - The zip bundles the KernelSU-Next manager APK (unmodified upstream), distributed under GPL-3.0 with the full license text and a source offer included in the zip.
 
 The full ROM is not redistributed here. Get it from the [official Halcyon builds page](https://get.hlcyn.org/builds/dipper). The official package contains proprietary Xiaomi/Qualcomm firmware; without permission we do not forward it publicly, we only link to the official source.
@@ -68,7 +68,7 @@ The boot.img in Releases was flashed on a real device: it boots and root works. 
 
 License notice:
 This project's kernel base is based on the Linux kernel, GPL-2.0-only; the built-in KernelSU-Next and susfs4ksu patch code is GPL-3.0 (statically compiled into the kernel). The open-source community has a license compatibility dispute over statically combining GPL-3.0 code into a GPL-2.0-only kernel.
-This project is for personal learning and research only; commercial use is not offered; users acknowledge this license risk themselves.
+This project is provided for personal learning, research and testing. Note: downstream commercial redistribution may trigger license-compatibility issues; users assume that risk.
 All upstream copyright and license notices are preserved; for corresponding source code, see the patches in this repository, the upstream repository links, and the source offer.
 This project does not guarantee that this combined distribution is legally uncontested; if you cannot accept this risk, do not use or distribute this kernel.
 
@@ -76,4 +76,4 @@ Original docs and scripts are GPL-2.0, see LICENSE. Code from KernelSU-Next and 
 
 The corresponding source of the binary is the base commit above plus the patches plus build.sh. Under GPL-2.0 §3(b), for three years from the latest release the complete corresponding source can be requested for free via this repository's Issues, at actual cost of transfer only.
 
-This image is for learning and research only; flash at your own risk.
+This image is provided for learning and research; flash at your own risk.

@@ -24,5 +24,5 @@
 
 ## 免责声明 / Disclaimer
 
-刷机有风险,变砖自负。请务必先备份原厂 boot.img 并校验哈希。本镜像仅供学习研究。
+刷机有风险,变砖自负。请务必先备份原厂 boot.img 并校验哈希。本镜像为学习研究用途提供。
 Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. For educational use only.
