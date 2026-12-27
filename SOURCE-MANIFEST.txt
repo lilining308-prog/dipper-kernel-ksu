@@ -1,0 +1,23 @@
+dipper-kernel-ksu 对应源码交付清单 / Corresponding Source Manifest
+==========================================================
+用途:落实 GPL-2.0 §3(b) 三年源码索取要约——本目录即"随时可给"的源码库存。
+生成:2026-12-27
+
+一、完整源码树(最主要的一件)
+  kernel-source-full-tree.tar.gz
+  = 编译出 boot.img(SHA-256 cf4ec8e8…d6d9)的那棵完整内核源码树
+  = 基座 BayerischeMotorenWerke/android_kernel_xiaomi_sdm845 @ 2b66b1447c467c764a62fb555ad73f460d03d4a2
+    + patches/ 全部 21 个补丁(合流后树顶 = 5ae9decff464,与内核版本串吻合)
+
+二、上游源码备份(我们只链接过、未公开转发的)
+  ksun-v3.2.0-source.tar.gz   = KernelSU-Next 标签 v3.2.0 源码(GPL-3.0),APK 的对应源码
+  susfs4ksu-source.tar.gz     = simonpunk/susfs4ksu 源码(GPL-3.0),隐藏引擎补丁上游
+
+三、复现材料(公开仓库内,另有其三)
+  patches/ 21 个 + build.sh + configs/original-cmdline.txt
+  (github.com/lilining308-prog/dipper-kernel-ksu)
+
+四、校验值(生成后由脚本补录于本文件末尾)
+kernel-source-full-tree.tar.gz  85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d  202842501 字节
+ksun-v3.2.0-source.tar.gz  020ff94adff79810d7dcec3958716f737eff0fb357e0ae2b3dc549f18d83d146  3935094 字节
+susfs4ksu-source.tar.gz  95a9cac24a9d1198bf7dc96898330b982c47784e7c55815a0fbcf0bacdc09553  370885 字节

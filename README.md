@@ -87,4 +87,4 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 - 完整内核源码树(编出 boot.img 的那一棵,基座+21 补丁合流后): [kernel-source-full-tree.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/kernel-source-full-tree.tar.gz) (203M) — SHA-256 `85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d`
 - KernelSU-Next v3.2.0 源码(管理器 APK 的对应源码,GPL-3.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
 - susfs4ksu 源码(隐藏引擎补丁上游,GPL-3.0): [susfs4ksu-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/susfs4ksu-source.tar.gz) (364K)
-- 源码交付清单(哈希与说明): [SOURCE-MANIFEST.txt](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/SOURCE-MANIFEST.txt)
+- 源码交付清单(哈希与说明): [SOURCE-MANIFEST.txt](SOURCE-MANIFEST.txt)
