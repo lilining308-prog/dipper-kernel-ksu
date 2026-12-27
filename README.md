@@ -56,7 +56,7 @@ git am patches/*.patch
 2. `META-INF/com/google/android/updater-script` 末尾追加三行,官方原有各行没改:释放管理器 APK 到 /sdcard/Download/ 并提示开机安装
 3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、COPYING.GPL3、CHANGES-OTA.txt(改动清单)
 
-想自己动手做同样事情的,照这三处改就行。
+想自己动手做同样事情的,照这三处改就行——但请仅限个人自用,改完的包不要对外转发。
 
 ## 实测
 
