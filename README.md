@@ -46,6 +46,12 @@ git am patches/*.patch
 
 然后用 `build.sh` 编,工具链建议 Clang r563880c。打包的时候记得带上原厂 cmdline(`configs/original-cmdline.txt`),漏了会无限重启,这个坑我自己踩过。
 
+## 实测
+
+Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当时管理器的截图。(截图里的 "Kernel update required" 是当时管理器版本装错了,如果你装的是对应版本的管理器,就不会有这个报错。)
+
+![KernelSU-Next 管理器,显示工作中](manager-working.png)
+
 ## 许可
 
 原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。
