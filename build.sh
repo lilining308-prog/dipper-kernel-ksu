@@ -1,10 +1,11 @@
 #!/bin/bash
 # Mi 8 (dipper) 内核编译脚本 —— 内核级 root 版(基于 lineage-23.2 + KSU/SUSFS)
-# 所有产物在用户目录 /var/home/li/kernel-ksu/ 下,不碰系统目录
+# 目录结构(相对脚本位置,可移植): <ROOT>/kernel(内核树) <ROOT>/out(产物) <ROOT>/toolchain(编译器)
 set -e
-KDIR=/var/home/li/kernel-ksu/kernel
-OUT=/var/home/li/kernel-ksu/out
-export PATH="/var/home/li/kernel-ksu/toolchain/bin:/home/linuxbrew/.linuxbrew/bin:$PATH"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+KDIR="$ROOT/kernel"
+OUT="$ROOT/out"
+export PATH="$ROOT/toolchain/bin:/home/linuxbrew/.linuxbrew/bin:$PATH"
 # 署名:内核横幅显示为 lilining308@gmail.com(user@host 两槽拼接)
 export KBUILD_BUILD_USER="lilining308"
 export KBUILD_BUILD_HOST="gmail.com"

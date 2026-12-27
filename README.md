@@ -51,14 +51,14 @@ KernelSU-Next 管理器(**必须用 v3.2.0**,与内核版本配对,否则提示 
 
 ### 从源码复现
 
-1. 获取内核基座(见 THIRD_PARTY.md 的上游链接),检出对应分支
+1. 获取内核基座(见 THIRD_PARTY.md 的上游链接),检出**精确提交 `2b66b1447c467c764a62fb555ad73f460d03d4a2`**(lineage-23.2 分支)
 2. 按序号应用 `patches/` 目录下的全部补丁:
 
 ```sh
 git am patches/*.patch
 ```
 
-3. 用 `build.sh` 编译(工具链建议 Clang r563880c),打包时**务必带原厂 cmdline**(见 `configs/original-cmdline.txt`)——漏掉它会导致无限重启(实战教训)
+3. 用 `build.sh` 编译(工具链建议 Clang r563880c;脚本内路径已改为相对脚本位置,可移植),打包时**务必带原厂 cmdline**(见 `configs/original-cmdline.txt`)——漏掉它会导致无限重启(实战教训)
 
 ---
 
@@ -76,6 +76,6 @@ Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3
 
 ## 许可 / License
 
-本仓库内容(补丁、脚本、文档):**GPL-2.0**(见 LICENSE),与 Linux 内核一致。
+**分层许可**:本仓库的原创文档与脚本以 **GPL-2.0** 发布(见 LICENSE);`patches/` 中源自 KernelSU-Next / SUSFS 的上游代码**保留其上游许可证 GPL-3.0**(个别文件明示 GPL-2.0 者从其头声明),不做降级主张。
 
-第三方组件声明见 [THIRD_PARTY.md](THIRD_PARTY.md)。
+第三方组件声明见 [THIRD_PARTY.md](THIRD_PARTY.md)。对应源码提供义务(GPL-2.0 §3):可通过本仓库 Issues 免费索取完整对应源码。
