@@ -6,7 +6,7 @@
 |---|---|---|---|
 | Linux 内核(小米 sdm845 基座) | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) | GPL-2.0 | 内核源码基座(分支 lineage-23.2) |
 | LineageOS 内核补丁 | LineageOS | GPL-2.0 | 基座内含 |
-| KernelSU-Next v3.2.0 | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-3.0**(仓库级)。补丁内 92 个新增文件仅 2 个明示 GPL-2.0(pkg_observer.c、manager_observer.h),其余无 SPDX 头、依上游 GPL-3.0 | 内核级 root(移植提交,源码集成进内核) |
+| KernelSU-Next v3.2.0 | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-3.0**(仓库级)。补丁新增 65 个文件(其中 KernelSU 导入 61 个),仅 2 个明示 SPDX:`pkg_observer.c`(GPL-2.0,KernelSU 内)、`scripts/min-tool-version.sh`(GPL-2.0-only,内核脚本);其余无 SPDX 头、依上游 GPL-3.0 | 内核级 root(移植提交,源码集成进内核) |
 | SUSFS(SUSFS4KSU)v2.1.0 | [sidex15/susfs4ksu-module](https://github.com/sidex15/susfs4ksu-module) | 随 KernelSU-Next 提交集成,按上游 **GPL-3.0** 标注 | 内核级隐藏引擎。⚠️ 上游用户态模块仓库为 AGPL-3.0,但**该模块未被内置、未被分发**,此处仅标注技术来源 |
 | KernelSU-Next 管理器 APK | [KernelSU-Next/KernelSU-Next releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) | GPL-3.0 | **不随仓库/Release 分发,仅提供上游链接** → 不产生 GPL-3.0 分发义务,仅此致谢 |
 | AOSP mkbootimg / unpack_bootimg | Android Open Source Project | Apache-2.0 | boot 镜像打包工具(不随仓库分发) |
@@ -15,7 +15,7 @@
 ## 合规说明 / Compliance
 
 1. 本仓库的**原创文档与脚本**以 GPL-2.0 发布,LICENSE 为全文;`patches/` 中的上游代码按其原许可(见第 3 条,以 GPL-3.0 为主)。
-2. 内核镜像(二进制产物)对应源码 = 内核基座**精确提交 `2b66b1447c467c764a62fb555ad73f460d03d4a2`**(BayerischeMotorenWerke/android_kernel_xiaomi_sdm845,分支 lineage-23.2)+ 本仓库 `patches/` 全部补丁 + `build.sh`。**GPL-2.0 §3(b) 书面要约**:如需完整对应源码,可通过本仓库 Issues 免费索取。
+2. 内核镜像(二进制产物)对应源码 = 内核基座**精确提交 `2b66b1447c467c764a62fb555ad73f460d03d4a2`**(BayerischeMotorenWerke/android_kernel_xiaomi_sdm845,分支 lineage-23.2)+ 本仓库 `patches/` 全部补丁 + `build.sh`。**GPL-2.0 §3(b) 书面要约**:自最近一次发布之日起**至少三年内**,任何向本仓库索取完整对应源码者,均可通过 Issues 免费获取(仅收实际传递成本,如邮费/存储介质费)。
 3. **分层许可,如实标注**:LICENSE(GPL-2.0)适用于本仓库的原创文档与脚本;`patches/` 中源自 KernelSU-Next / SUSFS 的代码**保留其上游许可证 GPL-3.0**(个别文件明示 GPL-2.0 者从其头声明),不做降级主张。上游 GPL-3.0 内核代码与 GPL-2.0-only 内核基座的兼容性问题属上游项目既存情况,本仓库仅如实标注。
 4. **本仓库与产物中不含任何 AGPL-3.0 代码**(全部 21 个补丁文本实测:AGPL 字样 0 处,SPDX 声明仅 GPL-2.0 系)。AGPL-3.0 的 susfs4ksu 用户态模块既未集成进内核,也未随仓库/Release 分发。
 

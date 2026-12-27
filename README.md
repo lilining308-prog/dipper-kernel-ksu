@@ -78,4 +78,4 @@ Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3
 
 **分层许可**:本仓库的原创文档与脚本以 **GPL-2.0** 发布(见 LICENSE);`patches/` 中源自 KernelSU-Next / SUSFS 的上游代码**保留其上游许可证 GPL-3.0**(个别文件明示 GPL-2.0 者从其头声明),不做降级主张。
 
-第三方组件声明见 [THIRD_PARTY.md](THIRD_PARTY.md)。对应源码提供义务(GPL-2.0 §3):可通过本仓库 Issues 免费索取完整对应源码。
+第三方组件声明见 [THIRD_PARTY.md](THIRD_PARTY.md)。对应源码提供义务(GPL-2.0 §3(b) 书面要约):自最近一次发布之日起**至少三年内**,可通过本仓库 Issues 免费索取完整对应源码。
