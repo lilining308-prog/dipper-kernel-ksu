@@ -8,6 +8,15 @@ Mi 8 (dipper) kernel for Halcyon 17 with built-in KernelSU-Next root and SUSFS h
 
 ## 中文
 
+### 📦 一键安装包
+
+> **⚠️ 预发布包,尚未经过真机测试**——刷前务必备份原厂 boot.img 并校验哈希!
+
+- **[MI8-dipper-Halcyon17-Root-OTA.zip(2.36G,一键直下)](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-Halcyon17-Root-OTA.zip)** —— 一个包 = Halcyon 17 完整系统 + 内核级 root(含管理器 APK 自动放置)
+- 📌 适配:**小米 8(dipper),内核版本 4.19(非 GKI)——注意不是 4.9 内核**,且仅限 Halcyon 17.0
+- ⚠️ **只能用 TWRP / OrangeFox 刷入**(包被修改过、无官方签名,官方 recovery 会拒收)
+- SHA-256:`e3397c45535915b4c35854210987a7bc53ba3a18884d20d15800b8239a3337ee`(本地实测)
+
 ### 📦 开箱三件套(从零到 root 全流程下载)
 
 | # | 东西 | 去哪下 | 说明 |
@@ -64,7 +73,7 @@ git am patches/*.patch
 
 ## English
 
-**Get everything**: base ROM [ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip (direct download)](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip) from [Halcyon official builds](https://get.hlcyn.org/builds/dipper) → flash this kernel from [Releases](../../releases) → install manager [v3.2.0 APK](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk).
+**Get everything**: 📦 [MI8-dipper-Halcyon17-Root-OTA.zip (2.36G one-click, PRE-RELEASE / NOT YET TESTED)](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-Halcyon17-Root-OTA.zip) — full system + root in one zip. **Mi 8 (dipper), Linux 4.19 kernel (non-GKI, NOT 4.9), Halcyon 17.0 only; flash with TWRP/OrangeFox only.** Or step by step: base ROM [ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip (direct download)](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip) from [Halcyon official builds](https://get.hlcyn.org/builds/dipper) → flash this kernel from [Releases](../../releases) → install manager [v3.2.0 APK](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk).
 
 Kernel image for the Mi 8 (dipper) running Halcyon 17.0, with **KernelSU-Next v3.2.0** (kernel-level root, source-integrated for this non-GKI 4.19 kernel) and **SUSFS v2.1.0** (kernel-level hiding).
 
