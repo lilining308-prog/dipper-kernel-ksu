@@ -54,7 +54,7 @@ git am patches/*.patch
 
 1. `boot.img` 换成自编译的 root 内核(里面的 ramdisk 和 cmdline 跟官方逐字节一致)
 2. `META-INF/com/google/android/updater-script` 末尾追加三行,官方原有各行没改:释放管理器 APK 到 /sdcard/Download/ 并提示开机安装
-3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、COPYING.GPL3、CHANGES-OTA.txt(改动清单)
+3. 新增三个文件:KernelSU-Next 管理器 APK(上游原版)、LICENSES/GPL-3.0.txt、CHANGES-OTA.txt(改动清单)
 
 想自己动手做同样事情的,照这三处改就行。
 
@@ -66,7 +66,7 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 
 ## 许可
 
-原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,GPL-3.0 许可证全文见 COPYING.GPL3,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。补丁中上游原有的版权和 SPDX 注释原样保留,没有删改。
+原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,GPL-3.0 许可证全文见 LICENSES/GPL-3.0.txt,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。补丁中上游原有的版权和 SPDX 注释原样保留,没有删改。
 
 二进制的对应源码就是上面的基座提交加补丁加 build.sh。按 GPL-2.0 §3(b),从最近一次发布起三年内,通过本仓库 Issues 可以免费索取完整源码,只收实际传递成本。
 
