@@ -77,3 +77,12 @@ Original docs and scripts are GPL-2.0, see LICENSE. Code from KernelSU-Next and 
 The corresponding source of the binary is the base commit above plus the patches plus build.sh. Under GPL-2.0 §3(b), for three years from the latest release the complete corresponding source can be requested for free via this repository's Issues, at actual cost of transfer only.
 
 This image is provided for learning and research; flash at your own risk.
+
+## Source downloads
+
+The corresponding source is hosted right here — no need to wait for an Issues reply:
+
+- Complete kernel source tree (the exact tree that produced boot.img, base + 21 patches merged): [kernel-source-full-tree.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/kernel-source-full-tree.tar.gz) (203M) — SHA-256 `85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d`
+- KernelSU-Next v3.2.0 source (corresponding source of the manager APK, GPL-3.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
+- susfs4ksu source (upstream of the hiding engine patches, GPL-3.0): [susfs4ksu-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/susfs4ksu-source.tar.gz) (364K)
+- Source delivery manifest (hashes and notes): [SOURCE-MANIFEST.txt](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/SOURCE-MANIFEST.txt)
