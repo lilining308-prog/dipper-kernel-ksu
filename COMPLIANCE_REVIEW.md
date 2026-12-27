@@ -50,3 +50,8 @@
 
 ---
 *本报告为合规审计证据文档,按惯例长期保留。*
+
+## 六、追加整改(2026-12-27,审查第六轮)
+
+① 修正 susfs 上游来源标注:内核补丁上游为 [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu)(GPL-3.0,LICENSE 原文实测),与未内置、未分发的 AGPL-3.0 用户态模块 sidex15/susfs4ksu-module 明确区分。
+② 增加许可兼容性风险披露:README 许可段明示 GPL-2.0-only 基座与 GPL-3.0 补丁静态并入存在社区兼容性争议,项目仅限个人学习研究、不提供商用,并声明不保证该合并分发方式在法律层面无争议。
