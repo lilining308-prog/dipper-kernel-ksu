@@ -92,6 +92,6 @@ The corresponding source is hosted right here — no need to wait for an Issues 
 
 ---
 
-Authorization inquiry email (sent 2026-12-28, evidence)
+Authorization inquiry email (sent 2026-12-28, evidence; screenshot taken 2026-12-28 19:34)
 
-![Authorization inquiry email (sent 2026-12-28, evidence)](docs/evidence/2026-12-28-susfs-inquiry-sent.png)
+![Authorization inquiry email (sent 2026-12-28, evidence; screenshot taken 2026-12-28 19:34)](docs/evidence/2026-12-28-susfs-inquiry-sent.png)
