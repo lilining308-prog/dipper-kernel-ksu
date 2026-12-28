@@ -8,7 +8,7 @@
 |---|---|---|---|
 | Linux 内核(小米 sdm845 基座) | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) | GPL-2.0 | 内核源码基座(分支 lineage-23.2) |
 | LineageOS 内核补丁 | LineageOS | GPL-2.0 | 基座内含 |
-| KernelSU-Next v3.2.0 | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-3.0**(仓库级)。补丁新增 65 个文件(其中 KernelSU 导入 61 个),仅 2 个明示 SPDX:`pkg_observer.c`(GPL-2.0,KernelSU 内)、`scripts/min-tool-version.sh`(GPL-2.0-only,内核脚本);其余无 SPDX 头、依上游 GPL-3.0 | 内核级 root(移植提交,源码集成进内核) |
+| KernelSU-Next(内核侧驱动) | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) 的 kernel/ 目录 | **GPL-2.0**(上游 kernel/ 目录自带 GPL-2.0 LICENSE,实测;仓库根 LICENSE 的 GPL-3.0 管用户态部分)。补丁新增 65 个文件(KSU 导入 61 个),`pkg_observer.c` 明示 GPL-2.0、`scripts/min-tool-version.sh` 明示 GPL-2.0-only,其余无 SPDX 头、依上游 kernel/LICENSE(GPL-2.0)。导入内容为 v3.2.0 标签之后的开发快照(内核版本码 33279),精确对应源码以本仓库 patches/ 为准 | 内核级 root(移植提交,源码集成进内核) |
 | SUSFS(susfs4ksu,内核补丁) | [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | **GPL-3.0**(LICENSE 原文实测) | 内核级隐藏引擎,随 KernelSU-Next 提交集成、静态编入内核 |
 | susfs4ksu-module(用户态模块,可选) | [sidex15/susfs4ksu-module](https://github.com/sidex15/susfs4ksu-module) | AGPL-3.0 | **本项目未内置、未分发该模块**,仅标注来源 |
 | KernelSU-Next 管理器 APK | [KernelSU-Next/KernelSU-Next releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) | GPL-3.0 | **随一键安装包分发(上游原版,未修改)**;仓库/Release 本体不放该 APK。分发合规:包内附 GPL-3.0 全文(包内文件名 COPYING.GPL3)与对应源码三年要约(见包内 CHANGES-OTA.txt),源码 = 上游标签 v3.2.0 |

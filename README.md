@@ -17,7 +17,7 @@ Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
 - 只能用第三方 recovery(TWRP/OrangeFox)刷,官方 recovery 不认
 - 只适用于 Halcyon 17.0,内核是 4.19 的,不是 4.9
 - 刷之前把原厂 boot.img 备份好
-- SHA-256: `bbf87a49c9a491d041eb924b8951f9f557bb90426e9407d2283bba5a62ed2d3b`
+- SHA-256: `0f866f025d6f2b6685e82336cde0b65c517528c019aefaa4c73ffe64ec1688ec`
 - 包里带了 KernelSU-Next 管理器 APK(上游原版),按 GPL-3.0 分发,包内附许可全文和源码要约
 
 完整 ROM 请到 [Halcyon 官方构建站](https://get.hlcyn.org/builds/dipper) 下载。官方包里含小米/高通的私有固件,没有授权我们不公开转发,只给官方链接。
@@ -26,7 +26,7 @@ Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
 
 1. ROM,去 [Halcyon 官方构建站](https://get.hlcyn.org/builds/dipper) 拿,[这里也可以直接下](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip)
 2. 内核,[Releases](../../releases) 里的 `MI8-root-kernel-boot.img`,SHA-256 `cf4ec8e84bffe25f8b68450298740f75593db7f6c76bf48229657d06e781d6d9`
-3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。版本必须是 v3.2.0,跟内核配对,换了别的会提示 Kernel update required。这个 APK 是上游原版,GPL-3.0。仓库和 Release 里不放它,但一键安装包里带了它的原版,并按 GPL-3.0 在包内附了许可证全文和源码要约(见包内 CHANGES-OTA.txt)
+3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。配套用这个 v3.2.0 (33129) 配对版(实测可用);换了更新的管理器(如 v3.4.2)会提示 Kernel update required。这个 APK 是上游原版,GPL-3.0。仓库和 Release 里不放它,但一键安装包里带了它的原版,并按 GPL-3.0 在包内附了许可证全文和源码要约(见包内 CHANGES-OTA.txt)
 
 SUSFS 模块,想调隐藏细节(伪装 uname、隐藏挂载和内存映射这些)才需要装,不装的话隐藏引擎也在内核里跑着。去 [sidex15/susfs4ksu-module 的发布页](https://github.com/sidex15/susfs4ksu-module/releases) 下,当前最新是 v1.5.2+_R28。AGPL-3.0,同样只给链接。
 
@@ -71,12 +71,12 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 ## 许可
 
 许可说明:
-本项目内核基座基于 Linux 内核,为 GPL-2.0-only;内置 KernelSU-Next、susfs4ksu 补丁代码为 GPL-3.0(静态编入内核)。开源社区对于 GPL-2.0-only 内核静态并入 GPL-3.0 代码存在许可兼容性争议。
+本项目内核基座基于 Linux 内核,为 GPL-2.0-only。内置代码分两块:KernelSU-Next 内核侧驱动为 **GPL-2.0**(上游 kernel/ 目录自带 GPL-2.0 LICENSE,实测);susfs4ksu 补丁为 **GPL-3.0**(静态编入内核)。开源社区对于 GPL-2.0-only 内核静态并入 GPL-3.0 代码(此处即 SUSFS 部分)存在许可兼容性争议。
 本项目面向个人学习、研究与测试发布;请注意:下游商用再分发可能触发许可兼容性问题,相关风险由使用者自行承担。
 各上游代码版权、许可声明均保留。对应源码已直接提供:见下方"源码下载"区与仓库 [source/](source/) 目录(完整内核源码树 + 上游源码,拼回方法见 source/README.txt);三年源码索取承诺继续有效,作为补充兜底。
 本项目不保证该合并分发方式在法律层面无争议,如无法接受该风险,请不要使用、分发本内核。
 
-原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里来自 KernelSU-Next 和 SUSFS 的代码保留上游的 GPL-3.0,不做降级声明,GPL-3.0 许可证全文见 LICENSES/GPL-3.0.txt,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。补丁中上游原有的版权和 SPDX 注释原样保留,没有删改。
+原创的文档和脚本是 GPL-2.0,见 LICENSE。补丁里 KernelSU-Next 内核侧代码按上游 kernel/LICENSE 为 GPL-2.0,SUSFS 代码按上游为 GPL-3.0,均保留原声明不改标。GPL-2.0 全文见 LICENSE 与 LICENSES/GPL-2.0.txt,GPL-3.0 全文见 LICENSES/GPL-3.0.txt,细节在 [THIRD_PARTY.md](THIRD_PARTY.md)。补丁中上游原有的版权和 SPDX 注释原样保留,没有删改。
 
 二进制的对应源码 = 基座提交 + 21 个补丁 + build.sh,**现已完整打包直接提供**(见"源码下载"区与 source/ 目录)。按 GPL-2.0 §3(b),从最近一次发布起三年内,通过本仓库 Issues 仍可免费索取完整源码,只收实际传递成本。
 
@@ -87,6 +87,6 @@ Release 里的 boot.img 刷过真机,开机和 root 都正常,下面这张是当
 对应源码直接放这里,不用等 Issues 回复。每个 R2 直链都配了**仓库备份**([source/](source/) 目录,大件拆三卷、拼回方法见 [source/README.txt](source/README.txt))——链接万一失效,仓库里照样拿得到:
 
 - 完整内核源码树(编出 boot.img 的那一棵,基座+21 补丁合流后): [kernel-source-full-tree.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/kernel-source-full-tree.tar.gz) (203M) — SHA-256 `85dc609a256ed41f2e2d3af1acdb30e11b1bf9544bbf89ab410c23ed734cd99d`
-- KernelSU-Next v3.2.0 源码(管理器 APK 的对应源码,GPL-3.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
+- KernelSU-Next v3.2.0 源码(管理器 APK 的对应源码;仓库 GPL-3.0,其中 kernel/ 部分为 GPL-2.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
 - susfs4ksu 源码(隐藏引擎补丁上游,GPL-3.0): [susfs4ksu-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/susfs4ksu-source.tar.gz) (364K)
 - 源码交付清单(哈希与说明): [SOURCE-MANIFEST.txt](SOURCE-MANIFEST.txt)
