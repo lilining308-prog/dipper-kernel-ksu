@@ -91,3 +91,9 @@ SUSFS 组合分发的授权已向上游作者询问(2026-12-28 发出,限期至 
 - KernelSU-Next v3.2.0 源码(管理器 APK 的对应源码;仓库 GPL-3.0,其中 kernel/ 部分为 GPL-2.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
 - susfs4ksu 源码(隐藏引擎补丁上游,GPL-3.0): [susfs4ksu-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/susfs4ksu-source.tar.gz) (364K)
 - 源码交付清单(哈希与说明): [SOURCE-MANIFEST.txt](SOURCE-MANIFEST.txt)
+
+---
+
+授权询问邮件(2026-12-28 已发送,存证)
+
+![授权询问邮件(2026-12-28 已发送,存证)](docs/evidence/2026-12-28-susfs-inquiry-sent.png)

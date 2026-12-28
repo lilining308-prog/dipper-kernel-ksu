@@ -89,3 +89,9 @@ The corresponding source is hosted right here — no need to wait for an Issues 
 - KernelSU-Next v3.2.0 source (corresponding source of the manager APK; repo GPL-3.0, kernel/ part GPL-2.0): [ksun-v3.2.0-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/ksun-v3.2.0-source.tar.gz) (3.8M)
 - susfs4ksu source (upstream of the hiding engine patches, GPL-3.0): [susfs4ksu-source.tar.gz](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/susfs4ksu-source.tar.gz) (364K)
 - Source delivery manifest (hashes and notes): [SOURCE-MANIFEST.txt](SOURCE-MANIFEST.txt)
+
+---
+
+Authorization inquiry email (sent 2026-12-28, evidence)
+
+![Authorization inquiry email (sent 2026-12-28, evidence)](docs/evidence/2026-12-28-susfs-inquiry-sent.png)
