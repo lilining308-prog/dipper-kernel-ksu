@@ -6,7 +6,9 @@ Self-compiled kernel for the Mi 8 (dipper) running Halcyon 17, with KernelSU-Nex
 
 ## Downloads
 
-One-click root package (pre-release, not yet tested):
+One-click root package (pre-release):
+
+**Status, clearly: the zip as a whole has NOT been tested yet; but the boot.img inside is the very kernel that has been flashed on a real device, booted successfully, and delivered root** — proof in the screenshot under [Test note](#test-note) at the bottom.
 
 [MI8-dipper-root-oneclick.zip](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-root-oneclick.zip), 32M. Flash Halcyon first, then flash this from TWRP or OrangeFox — kernel and manager are done in one go. Notes:
 

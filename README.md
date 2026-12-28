@@ -8,7 +8,9 @@ Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
 
 ## 下载
 
-一键 root 包(预发布,未经实测):
+一键 root 包(预发布):
+
+**先说清楚状态:这个 zip 整包的刷入流程还没实测过;但包里那颗 boot.img 是已经真机刷入、成功开机并拿到 root 的内核**——实测证据见文末 [实测](#实测) 一节的管理器截图。
 
 [MI8-dipper-root-oneclick.zip](https://pub-bd4fbb3354d94641a12a64c6da40c6a5.r2.dev/MI8-dipper-root-oneclick.zip) ,32M。刷完 Halcyon 之后用 TWRP 或 OrangeFox 刷这个,内核和管理器就位。注意几点:
 
