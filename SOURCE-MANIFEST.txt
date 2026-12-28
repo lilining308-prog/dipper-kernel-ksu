@@ -10,7 +10,7 @@ dipper-kernel-ksu 对应源码交付清单 / Corresponding Source Manifest
     + patches/ 全部 21 个补丁(合流后树顶 = 5ae9decff464,与内核版本串吻合)
 
 二、上游源码备份(我们只链接过、未公开转发的)
-  ksun-v3.2.0-source.tar.gz   = KernelSU-Next 标签 v3.2.0 源码(GPL-3.0),APK 的对应源码
+  ksun-v3.2.0-source.tar.gz   = KernelSU-Next 标签 v3.2.0 源码(仓库 GPL-3.0,kernel/ 部分为 GPL-2.0),APK 的对应源码;注意:内核侧导入代码为标签后的开发快照,其对应源码以仓库 patches/ 为准
   susfs4ksu-source.tar.gz     = simonpunk/susfs4ksu 源码(GPL-3.0),隐藏引擎补丁上游
 
 三、复现材料(公开仓库内,另有其三)

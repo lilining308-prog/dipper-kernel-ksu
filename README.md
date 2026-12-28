@@ -26,7 +26,7 @@ Mi 8 (dipper) kernel for Halcyon 17, with KernelSU-Next and SUSFS built in.
 
 1. ROM,去 [Halcyon 官方构建站](https://get.hlcyn.org/builds/dipper) 拿,[这里也可以直接下](https://get.hlcyn.org/api/download/beta/calla/dipper/gms/20261219-1028/ota-halcyon_dipper-17.0-20261219-1028-Beta-GMS-signed.zip)
 2. 内核,[Releases](../../releases) 里的 `MI8-root-kernel-boot.img`,SHA-256 `cf4ec8e84bffe25f8b68450298740f75593db7f6c76bf48229657d06e781d6d9`
-3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。配套用这个 v3.2.0 (33129) 配对版(实测可用);换了更新的管理器(如 v3.4.2)会提示 Kernel update required。这个 APK 是上游原版,GPL-3.0。仓库和 Release 里不放它,但一键安装包里带了它的原版,并按 GPL-3.0 在包内附了许可证全文和源码要约(见包内 CHANGES-OTA.txt)
+3. 管理器,[KernelSU_Next_v3.2.0_33129-release.apk](https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.2.0/KernelSU_Next_v3.2.0_33129-release.apk)。配套用这个 v3.2.0 (33129) 配对版(实测可用);换了更新的管理器(如 v3.4.2)会提示 Kernel update required。这个 APK 是上游原版,GPL-3.0。仓库和 Release 里不放它,但一键安装包里带了它的原版,并按 GPL-3.0 在包内附了许可证全文和源码要约(见包内 说明.txt)
 
 SUSFS 模块,想调隐藏细节(伪装 uname、隐藏挂载和内存映射这些)才需要装,不装的话隐藏引擎也在内核里跑着。去 [sidex15/susfs4ksu-module 的发布页](https://github.com/sidex15/susfs4ksu-module/releases) 下,当前最新是 v1.5.2+_R28。AGPL-3.0,同样只给链接。
 

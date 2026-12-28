@@ -23,7 +23,7 @@
 
 | Verification item | Result |
 |---|---|
-| License layering (original GPL-2.0 / upstream GPL-3.0, no downgrade) | ✅ passed |
+| License layering (original GPL-2.0 / KSU kernel-side GPL-2.0 / SUSFS GPL-3.0, no downgrade) | ✅ passed |
 | Upstream facts (65 new files, 2 explicit SPDX: pkg_observer.c GPL-2.0, min-tool-version.sh GPL-2.0-only) | ✅ matches both sides' measurements |
 | Exact base commit `2b66b1447c467c764a62fb555ad73f460d03d4a2` (lineage-23.2 HEAD) | ✅ clickable for verification |
 | GPL-2.0 §3(b) written offer (at least three years, shipped with binary, direct Issues link) | ✅ Release body on both platforms |
@@ -43,7 +43,7 @@
 ## 4. Inherent properties (unchanged by documentation improvements, not solvable by this repo)
 
 1. **SUSFS anti-detection capability** (hiding kallsyms / spoofing uname / hiding mounts) is dual-use: personal privacy protection naturally conflicts with enterprise security review, so **enterprise/commercial adoption is never recommended**;
-2. **Upstream license conflict**: the compatibility question between KernelSU-Next (GPL-3.0) and the Xiaomi kernel base (GPL-2.0-only) is upstream pre-existing; this repository labels it honestly and makes no downgrade claim;
+2. **Upstream license conflict**: the compatibility question between susfs4ksu (GPL-3.0) statically linked into a GPL-2.0-only kernel base is upstream pre-existing (the KSU kernel-side code is itself GPL-2.0 and has no such conflict); this repository labels it honestly and makes no downgrade claim;
 3. **Not reproducible builds**: the level achieved is "feature self-consistent + provable build-to-source chain", but not byte-for-byte reproducible — the common state of community kernels.
 
 ## 5. Usage floor line (practical)
