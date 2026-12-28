@@ -27,3 +27,9 @@
 
 刷机有风险,变砖自负。请务必先备份原厂 boot.img 并校验哈希。本镜像为学习研究用途提供。
 Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. For educational use only.
+
+---
+
+授权询问邮件(2026-12-28 已发送,存证)
+
+![授权询问邮件(2026-12-28 已发送,存证)](docs/evidence/2026-12-28-susfs-inquiry-sent.png)
