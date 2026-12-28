@@ -73,6 +73,7 @@ This project's kernel base is based on the Linux kernel, GPL-2.0-only. The built
 This project is provided for personal learning, research and testing. Note: downstream commercial redistribution may trigger license-compatibility issues; users assume that risk.
 All upstream copyright and license notices are preserved. The corresponding source is provided directly: see the "Source downloads" section below and the [source/](source/) directory (complete kernel source tree + upstream sources, reassembly in source/README.txt); the three-year source offer remains in force as a backup.
 This project does not guarantee that this combined distribution is legally uncontested; if you cannot accept this risk, do not use or distribute this kernel.
+Authorization for distributing the SUSFS combination has been requested from the upstream author (sent 2026-12-28, deadline 2027-01-11; until a reply, the current disclosure stands, no second follow-up).
 
 Original docs and scripts are GPL-2.0, see LICENSE. In the patches, the KernelSU-Next kernel-side code is GPL-2.0 per upstream kernel/LICENSE, and the SUSFS code is GPL-3.0 per upstream — both keep their original statements, neither is relabeled. GPL-2.0 full text: LICENSE and LICENSES/GPL-2.0.txt; GPL-3.0 full text: LICENSES/GPL-3.0.txt; details in [THIRD_PARTY.en.md](THIRD_PARTY.en.md). Upstream copyright and SPDX comments in the patches are preserved untouched.
 
