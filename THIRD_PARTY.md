@@ -18,7 +18,7 @@
 ## 合规说明 / Compliance
 
 1. 本仓库的**原创文档与脚本**以 GPL-2.0 发布,LICENSE 为全文;`patches/` 中的上游代码按其原许可(见第 3 条,以 GPL-3.0 为主),GPL-3.0 许可证全文随附于 [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt)。
-2. 内核镜像(二进制产物)对应源码 = 内核基座**精确提交 `2b66b1447c467c764a62fb555ad73f460d03d4a2`**(BayerischeMotorenWerke/android_kernel_xiaomi_sdm845,分支 lineage-23.2)+ 本仓库 `patches/` 全部补丁 + `build.sh`。**GPL-2.0 §3(b) 书面要约**:自最近一次发布之日起**至少三年内**,任何向本仓库索取完整对应源码者,均可通过 Issues 免费获取(仅收实际传递成本,如邮费/存储介质费)。
+2. 内核镜像(二进制产物)对应源码 = 内核基座**精确提交 `2b66b1447c467c764a62fb555ad73f460d03d4a2`**(BayerischeMotorenWerke/android_kernel_xiaomi_sdm845,分支 lineage-23.2)+ 本仓库 `patches/` 全部补丁 + `build.sh`。**对应源码已直接提供**:仓库 [source/](source/) 目录(完整内核源码树 + 上游源码包)与 README 源码下载区直链。**GPL-2.0 §3(b) 书面要约**继续有效:自最近一次发布之日起**至少三年内**,任何向本仓库索取完整对应源码者,均可通过 Issues 免费获取(仅收实际传递成本)。
 3. **分层许可,如实标注**:LICENSE(GPL-2.0)适用于本仓库的原创文档与脚本;`patches/` 中源自 KernelSU-Next / SUSFS 的代码**保留其上游许可证 GPL-3.0**(个别文件明示 GPL-2.0 者从其头声明),不做降级主张。上游 GPL-3.0 内核代码与 GPL-2.0-only 内核基座的兼容性问题属上游项目既存情况,本仓库仅如实标注。
 4. **本仓库与产物中不含任何 AGPL-3.0 代码**(全部 21 个补丁文本实测:AGPL 字样 0 处;新增 65 个文件中仅 2 处明示 SPDX,**均属 GPL-2.0 系,其余无头文件依上游 GPL-3.0**——与第 3 条口径一致)。AGPL-3.0 的 susfs4ksu 用户态模块既未集成进内核,也未随仓库/Release 分发。
 

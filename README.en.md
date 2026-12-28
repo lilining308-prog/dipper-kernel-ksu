@@ -69,12 +69,12 @@ The boot.img in Releases was flashed on a real device: it boots and root works. 
 License notice:
 This project's kernel base is based on the Linux kernel, GPL-2.0-only; the built-in KernelSU-Next and susfs4ksu patch code is GPL-3.0 (statically compiled into the kernel). The open-source community has a license compatibility dispute over statically combining GPL-3.0 code into a GPL-2.0-only kernel.
 This project is provided for personal learning, research and testing. Note: downstream commercial redistribution may trigger license-compatibility issues; users assume that risk.
-All upstream copyright and license notices are preserved; for corresponding source code, see the patches in this repository, the upstream repository links, and the source offer.
+All upstream copyright and license notices are preserved. The corresponding source is provided directly: see the "Source downloads" section below and the [source/](source/) directory (complete kernel source tree + upstream sources, reassembly in source/README.txt); the three-year source offer remains in force as a backup.
 This project does not guarantee that this combined distribution is legally uncontested; if you cannot accept this risk, do not use or distribute this kernel.
 
 Original docs and scripts are GPL-2.0, see LICENSE. Code from KernelSU-Next and SUSFS in the patches keeps its upstream GPL-3.0, without any downgrade claim; the full GPL-3.0 license text is at LICENSES/GPL-3.0.txt, details in [THIRD_PARTY.en.md](THIRD_PARTY.en.md). Upstream copyright and SPDX comments in the patches are preserved untouched.
 
-The corresponding source of the binary is the base commit above plus the patches plus build.sh. Under GPL-2.0 §3(b), for three years from the latest release the complete corresponding source can be requested for free via this repository's Issues, at actual cost of transfer only.
+The corresponding source of the binary = the base commit above + the 21 patches + build.sh, **now packaged and provided directly** (see the Source downloads section and the source/ directory). Under GPL-2.0 §3(b), for three years from the latest release the complete corresponding source can still be requested for free via this repository's Issues, at actual cost of transfer only.
 
 This image is provided for learning and research; flash at your own risk.
 
