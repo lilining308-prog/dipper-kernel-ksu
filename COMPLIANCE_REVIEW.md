@@ -23,7 +23,7 @@
 
 | 验证项 | 结果 |
 |---|---|
-| 许可证分层(原创 GPL-2.0 / 上游 GPL-3.0,不降级) | ✅ 通过 |
+| 许可证分层(原创 GPL-2.0 / KSU 内核侧 GPL-2.0 / SUSFS GPL-3.0,不降级) | ✅ 通过 |
 | 上游事实(65 个新增文件、SPDX 明示 2 处:pkg_observer.c GPL-2.0、min-tool-version.sh GPL-2.0-only) | ✅ 与双方实测一致 |
 | 基座精确 commit `2b66b1447c467c764a62fb555ad73f460d03d4a2`(lineage-23.2 HEAD) | ✅ 可点开核查 |
 | GPL-2.0 §3(b) 书面要约(至少三年、随二进制、含 Issues 直链) | ✅ 双平台 Release 正文 |
