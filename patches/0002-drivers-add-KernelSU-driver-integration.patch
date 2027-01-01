@@ -1,7 +1,7 @@
-From 0d65780bbd962f420d1e5492a2c328b57e6ba6f9 Mon Sep 17 00:00:00 2001
+From 3b6cd6fd2bc776fdfd9b856aabf7a4cc7d8cf684 Mon Sep 17 00:00:00 2001
 From: Aditya Eka Pranata <aepranata@gmail.com>
 Date: Tue, 28 Apr 2026 22:18:12 +0700
-Subject: [PATCH 02/21] drivers: add KernelSU driver integration
+Subject: [PATCH 02/11] drivers: add KernelSU driver integration
 
 Register the KernelSU driver in the kernel build system by adding its
 Kconfig and Makefile entries under the drivers tree.

@@ -1,7 +1,7 @@
-From 84a556751c707d1c220b8bfed285844c186634d6 Mon Sep 17 00:00:00 2001
+From f6b1773687e8088f23cc0cd7719c5eb941b9a717 Mon Sep 17 00:00:00 2001
 From: Aditya Eka Pranata <aepranata@gmail.com>
 Date: Wed, 29 Apr 2026 05:21:29 +0700
-Subject: [PATCH 08/21] sdm845: arm64: configs: enable KernelSU
+Subject: [PATCH 08/11] sdm845: arm64: configs: enable KernelSU
 
 Enable CONFIG_KSU in defconfig to build KernelSU support by default.
 

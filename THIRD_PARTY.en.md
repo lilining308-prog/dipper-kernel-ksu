@@ -1,29 +1,17 @@
-# Third-party components & compliance
+# Third-Party Notices
 
-[中文](THIRD_PARTY.md) | **English**
+**English** | [中文](THIRD_PARTY.md)
 
-This repository (patches and scripts) is based on the following open-source projects and complies with their respective licenses:
-
-| Component | Source | License | Purpose |
+| Component | Upstream | License | Form in this project |
 |---|---|---|---|
-| Linux kernel (Xiaomi sdm845 base) | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) | GPL-2.0 | Kernel source base (branch lineage-23.2) |
-| LineageOS kernel patches | LineageOS | GPL-2.0 | Contained in the base |
-| KernelSU-Next (kernel-side drivers) | the kernel/ directory of [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | **GPL-2.0** (verified: upstream kernel/ ships its own GPL-2.0 LICENSE; the repo-root GPL-3.0 covers userspace). The patches add 65 new files (61 imported from KernelSU); `pkg_observer.c` states GPL-2.0, `scripts/min-tool-version.sh` states GPL-2.0-only, the rest have no SPDX header and follow upstream kernel/LICENSE (GPL-2.0). The imported content is a development snapshot after the v3.2.0 tag (kernel version code 33279); the exact corresponding source is the patches/ in this repository | Kernel-level root (porting commits, source-integrated into the kernel) |
-| SUSFS (susfs4ksu, kernel patches) | [gitlab.com/simonpunk/susfs4ksu](https://gitlab.com/simonpunk/susfs4ksu) | **GPL-3.0** (verified from upstream LICENSE text) | Kernel-level hiding engine, integrated with the KernelSU-Next commit, statically compiled into the kernel |
-| susfs4ksu-module (userspace module, optional) | [sidex15/susfs4ksu-module](https://github.com/sidex15/susfs4ksu-module) | AGPL-3.0 | **Not built in, not distributed by this project** — source reference only |
-| KernelSU-Next manager APK | [KernelSU-Next/KernelSU-Next releases](https://github.com/KernelSU-Next/KernelSU-Next/releases) | GPL-3.0 | **Distributed inside the one-click package (unmodified upstream)**; the repo/Release itself does not host the APK. Compliance for distribution: the zip includes the full GPL-3.0 text (file name COPYING.GPL3 inside the zip) and a three-year source offer (see 说明.txt in the zip); source = upstream tag v3.2.0 |
-| AOSP mkbootimg / unpack_bootimg | Android Open Source Project | Apache-2.0 | boot image packaging tools (not distributed with the repo) |
-| Clang r563880c toolchain | Android (AOSP/SA9990 mirror) | Apache-2.0 + LLVM Exception | Build toolchain (not distributed with the repo) |
+| Kernel base | [BayerischeMotorenWerke/android_kernel_xiaomi_sdm845](https://github.com/BayerischeMotorenWerke/android_kernel_xiaomi_sdm845) `lineage-23.2` @ `2b66b144` | GPL-2.0 | referenced by link + patch overlay; base not copied |
+| KernelSU-Next v3.2.0 (kernel side) | [KernelSU-Next/KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next) | GPL-2.0 | patches 0001–0004, 0010 (upstream attribution kept) |
+| Boeffla wakelock blocker v1.1.0 | andip71 | GPL-2.0 | patch 0011 (port, 4 adaptations, original notices kept) |
+| Linux kernel (CIP baseline) | kernel.org / CIP | GPL-2.0 | indirectly via the base repository |
+| KernelSU-Next manager APK | KernelSU-Next upstream releases | GPL-3.0 | **not distributed here**; upstream link only |
 
-## Compliance
+## Notes
 
-1. The **original docs and scripts** of this repository are released under GPL-2.0, with LICENSE as the full text; the upstream code in `patches/` keeps its original license (see item 3: KSU kernel-side GPL-2.0, SUSFS GPL-3.0), and the full GPL-3.0 license text is included at [LICENSES/GPL-3.0.txt](LICENSES/GPL-3.0.txt).
-2. The corresponding source of the kernel image (binary artifact) = the kernel base **pinned commit `2b66b1447c467c764a62fb555ad73f460d03d4a2`** (BayerischeMotorenWerke/android_kernel_xiaomi_sdm845, branch lineage-23.2) + all patches in this repository's `patches/` + `build.sh`. **The corresponding source is provided directly**: the [source/](source/) directory (complete kernel source tree + upstream source archives) and the README Source downloads links. The **GPL-2.0 §3(b) written offer** remains in force: for **at least three years** from the latest release, anyone requesting the complete corresponding source from this repository can obtain it for free via Issues (actual cost of transfer only).
-3. **Layered licensing, honestly labeled**: LICENSE (GPL-2.0) applies to this repository's original docs and scripts; in `patches/`, the KernelSU-Next kernel-side code is **GPL-2.0** per upstream kernel/LICENSE, and the SUSFS code keeps its upstream **GPL-3.0** (individual files with their own explicit statements follow their headers); neither is relabeled or downgraded. The compatibility question between upstream GPL-3.0 code (the SUSFS part) and a GPL-2.0-only kernel base is an upstream pre-existing situation; this repository only labels it honestly.
-4. **This repository and its artifacts contain no AGPL-3.0 code** (full text scan of all 21 patches: 0 AGPL occurrences; among the 65 new files only 2 carry explicit SPDX, **both in the GPL-2.0 family, the rest header-less files follow upstream kernel/LICENSE (GPL-2.0)** — consistent with item 3). The AGPL-3.0 susfs4ksu userspace module is neither integrated into the kernel nor distributed with the repo/Release.
-5. **SUSFS authorization inquiry (in progress)**: on 2026-12-28 an email was sent to the susfs4ksu author asking about authorization for distributing its GPL-3.0 kernel patches combined with a GPL-2.0-only kernel (evidence: see the image at the end of README.md). **Deadline: 2027-01-11 (14 days)**: if no reply by then, this is classified as "asked, no reply" and the current disclosure stays as published; if authorized, the author's grant governs and the evidence is attached; if declined, we switch to distributing patches only or replacing the implementation. No second follow-up.
-
-## Disclaimer
-
-Flashing custom kernels carries risk; a bricked device is your own responsibility. Always back up the stock boot.img and verify its hash first. This image is for learning and research only.
-Flashing custom kernels carries risk. Always keep a verified stock boot.img backup. Provided for educational use.
+1. All patch files retain original authorship and license notices (Signed-off-by / license headers). No upstream copyright information has been removed.
+2. The four adaptations in the Boeffla port are listed in the patch description; the original author's credit is preserved.
+3. This table stays consistent with README and COMPLIANCE; all three are updated together when artifacts change.

@@ -1,7 +1,7 @@
-From f763f91c23d0ee1435081c2a637c53efd963a053 Mon Sep 17 00:00:00 2001
+From 16a10e4aa578b1e81ac8fe87ca2915fc53b189c3 Mon Sep 17 00:00:00 2001
 From: chiteroman <98092901+chiteroman@users.noreply.github.com>
 Date: Fri, 8 Mar 2024 01:56:05 +0100
-Subject: [PATCH 06/21] BACKPORT: fs: path_umount for KernelSu
+Subject: [PATCH 06/11] BACKPORT: fs: path_umount for KernelSu
 
 Change-Id: Idfbf7c1bb377f51f03c5243718c207f662057218
 ---

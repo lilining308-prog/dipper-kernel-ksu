@@ -1,0 +1,438 @@
+From dee0ef2b62137f576d1230d9b16465d0342630e4 Mon Sep 17 00:00:00 2001
+From: lilining308 <lilining308@gmail.com>
+Date: Fri, 1 Jan 2027 16:42:52 +0800
+Subject: [PATCH 11/11] power: add Boeffla wakelock blocker (ported from
+ andip71 v1.1.0, GPL-2.0)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+移植说明:4 处适配(device_store_bool→kstrtobool 垫片、LIST_WL_DEFAULT 清空、
+4.19 hard 唤醒放行、debug_show 变量自纠)。上游:andip71/boeffla_wakelock_blocker v1.1.0, GPL-2.0.
+---
+ drivers/base/power/Makefile             |   1 +
+ drivers/base/power/boeffla_wl_blocker.c | 249 ++++++++++++++++++++++++
+ drivers/base/power/boeffla_wl_blocker.h |  29 +++
+ drivers/base/power/wakeup.c             |  67 +++++++
+ kernel/power/Kconfig                    |   9 +
+ 5 files changed, 355 insertions(+)
+ create mode 100644 drivers/base/power/boeffla_wl_blocker.c
+ create mode 100644 drivers/base/power/boeffla_wl_blocker.h
+
+diff --git a/drivers/base/power/Makefile b/drivers/base/power/Makefile
+index ec5bb190b9d0..c10751233dd1 100644
+--- a/drivers/base/power/Makefile
++++ b/drivers/base/power/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_PM)	+= sysfs.o generic_ops.o common.o qos.o runtime.o wakeirq.o
+ obj-$(CONFIG_PM_SLEEP)	+= main.o wakeup.o wakeup_stats.o
++obj-$(CONFIG_BOEFFLA_WL_BLOCKER)	+= boeffla_wl_blocker.o
+ obj-$(CONFIG_PM_TRACE_RTC)	+= trace.o
+ obj-$(CONFIG_PM_GENERIC_DOMAINS)	+=  domain.o domain_governor.o
+ obj-$(CONFIG_HAVE_CLK)	+= clock_ops.o
+diff --git a/drivers/base/power/boeffla_wl_blocker.c b/drivers/base/power/boeffla_wl_blocker.c
+new file mode 100644
+index 000000000000..0515958e687e
+--- /dev/null
++++ b/drivers/base/power/boeffla_wl_blocker.c
+@@ -0,0 +1,249 @@
++/*
++ * Author: andip71, 01.09.2017
++ *
++ * Version 1.1.0
++ *
++ * This software is licensed under the terms of the GNU General Public
++ * License version 2, as published by the Free Software Foundation, and
++ * may be copied, distributed, and modified under those terms.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ */
++
++/*
++ * Change log:
++ *
++ * 1.1.0 (01.09.2017)
++ *   - By default, the following wakelocks are blocked in an own list
++ *     qcom_rx_wakelock, wlan, wlan_wow_wl, wlan_extscan_wl, NETLINK
++ *
++ * 1.0.1 (29.08.2017)
++ *   - Add killing wakelock when currently active
++ *
++ * 1.0.0 (28.08.2017)
++ *   - Initial version
++ *
++ */
++
++#define pr_fmt(fmt) "Boeffla WL blocker: " fmt
++
++#include <linux/module.h>
++#include <linux/kernel.h>
++#include <linux/kobject.h>
++#include <linux/sysfs.h>
++#include <linux/device.h>
++#include <linux/miscdevice.h>
++#include <linux/printk.h>
++#include "boeffla_wl_blocker.h"
++
++
++/*****************************************/
++// Variables
++/*****************************************/
++
++char list_wl[LENGTH_LIST_WL];
++char list_wl_default[LENGTH_LIST_WL_DEFAULT];
++
++extern char list_wl_search[LENGTH_LIST_WL_SEARCH];
++extern bool wl_blocker_active;
++extern bool wl_blocker_debug;
++
++
++/*****************************************/
++// internal functions
++/*****************************************/
++
++static void build_search_string(const char *list1, const char *list2)
++{
++	// store wakelock list and search string (with semicolons added at start and end)
++	sprintf(list_wl_search, ";%s;%s;", list1, list2);
++
++	// set flag if wakelock blocker should be active (for performance reasons)
++	if (strlen(list_wl_search) > 5)
++		wl_blocker_active = true;
++	else
++		wl_blocker_active = false;
++}
++
++
++/*****************************************/
++// sysfs interface functions
++/*****************************************/
++
++// show list of user configured wakelocks
++static ssize_t wakelock_blocker_show(struct device *dev, struct device_attribute *attr,
++			    char *buf)
++{
++	// return list of wakelocks to be blocked
++	return scnprintf(buf, PAGE_SIZE, "%s\n", list_wl);
++}
++
++
++// store list of user configured wakelocks
++static ssize_t wakelock_blocker_store(struct device * dev, struct device_attribute *attr,
++			     const char * buf, size_t n)
++{
++	// check if string is too long to be stored
++	if (n > LENGTH_LIST_WL)
++		return -EINVAL;
++
++	// store user configured wakelock list and rebuild search string
++	sscanf(buf, "%s", list_wl);
++	build_search_string(list_wl_default, list_wl);
++
++	return n;
++}
++
++
++// show list of default, predefined wakelocks
++static ssize_t wakelock_blocker_default_show(struct device *dev, struct device_attribute *attr,
++			    char *buf)
++{
++	// return list of wakelocks to be blocked
++	return scnprintf(buf, PAGE_SIZE, "%s\n", list_wl_default);
++}
++
++
++// store list of default, predefined wakelocks
++static ssize_t wakelock_blocker_default_store(struct device * dev, struct device_attribute *attr,
++			     const char * buf, size_t n)
++{
++	// check if string is too long to be stored
++	if (n > LENGTH_LIST_WL_DEFAULT)
++		return -EINVAL;
++
++	// store default, predefined wakelock list and rebuild search string
++	sscanf(buf, "%s", list_wl_default);
++	build_search_string(list_wl_default, list_wl);
++
++	return n;
++}
++
++
++// show debug information of driver internals
++static ssize_t debug_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	// return current debug status
++	return scnprintf(buf, PAGE_SIZE,
++			 "Debug status: %d\n\nUser list: %s\nDefault list: %s\n"
++			 "Search list: %s\nActive: %d\n",
++			 wl_blocker_debug, list_wl, list_wl_default,
++			 list_wl_search, wl_blocker_active);
++}
++
++
++/*
++ * 4.19 adaptation: upstream used device_store_bool(), which does not exist
++ * in this kernel version (added in later kernels). Equivalent behaviour via
++ * kstrtobool(), nothing else changed.
++ */
++static ssize_t debug_store(struct device *dev, struct device_attribute *attr,
++			   const char *buf, size_t n)
++{
++	bool val;
++	int ret = kstrtobool(buf, &val);
++
++	if (ret)
++		return ret;
++
++	wl_blocker_debug = val;
++	return n;
++}
++
++
++static ssize_t version_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	// return version information
++	return scnprintf(buf, PAGE_SIZE, "%s\n", BOEFFLA_WL_BLOCKER_VERSION);
++}
++
++
++
++/*****************************************/
++// Initialize sysfs objects
++/*****************************************/
++
++// define objects
++static DEVICE_ATTR_RW(wakelock_blocker);
++static DEVICE_ATTR_RW(wakelock_blocker_default);
++static DEVICE_ATTR_RO(version);
++static struct dev_ext_attribute dev_attr_debug = {
++	__ATTR(debug, 0644, debug_show, debug_store),
++	&wl_blocker_debug
++};
++
++// define attributes
++static struct attribute *boeffla_wl_blocker_attributes[] = {
++	&dev_attr_wakelock_blocker.attr,
++	&dev_attr_wakelock_blocker_default.attr,
++	&dev_attr_debug.attr.attr,
++	&dev_attr_version.attr,
++	NULL
++};
++
++// define attribute group
++static struct attribute_group boeffla_wl_blocker_control_group = {
++	.attrs = boeffla_wl_blocker_attributes,
++};
++
++// define control device
++static struct miscdevice boeffla_wl_blocker_control_device = {
++	.minor = MISC_DYNAMIC_MINOR,
++	.name = "boeffla_wakelock_blocker",
++};
++
++
++/*****************************************/
++// Driver init and exit functions
++/*****************************************/
++
++static int __init boeffla_wl_blocker_init(void)
++{
++	int err = 0;
++
++	// register boeffla wakelock blocker control device
++	err = misc_register(&boeffla_wl_blocker_control_device);
++	if (err) {
++		pr_err("failed register the device.\n");
++		return err;
++	}
++
++	err = sysfs_create_group(&boeffla_wl_blocker_control_device.this_device->kobj,
++				 &boeffla_wl_blocker_control_group);
++	if (err) {
++		pr_err("failed to create sys fs object.\n");
++		misc_deregister(&boeffla_wl_blocker_control_device);
++		return err;
++	}
++
++	// initialize default list
++	strcpy(list_wl_default, LIST_WL_DEFAULT);
++	build_search_string(list_wl_default, list_wl);
++
++	// Print debug info
++	pr_info("driver version %s started\n", BOEFFLA_WL_BLOCKER_VERSION);
++
++	return 0;
++}
++
++
++static void __exit boeffla_wl_blocker_exit(void)
++{
++	// remove boeffla wakelock blocker control device
++	sysfs_remove_group(&boeffla_wl_blocker_control_device.this_device->kobj,
++                           &boeffla_wl_blocker_control_group);
++
++	misc_deregister(&boeffla_wl_blocker_control_device);
++
++	// Print debug info
++	pr_info("driver stopped\n");
++}
++
++
++/* define driver entry points */
++module_init(boeffla_wl_blocker_init);
++module_exit(boeffla_wl_blocker_exit);
+diff --git a/drivers/base/power/boeffla_wl_blocker.h b/drivers/base/power/boeffla_wl_blocker.h
+new file mode 100644
+index 000000000000..78ab74026729
+--- /dev/null
++++ b/drivers/base/power/boeffla_wl_blocker.h
+@@ -0,0 +1,29 @@
++/*
++ * Author: andip71, 01.09.2017
++ *
++ * Version 1.1.0
++ *
++ * This software is licensed under the terms of the GNU General Public
++ * License version 2, as published by the Free Software Foundation, and
++ * may be copied, distributed, and modified under those terms.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ */
++
++#define BOEFFLA_WL_BLOCKER_VERSION	"1.1.0"
++
++/*
++ * Dipper (Mi 8) adaptation note, 2027-01-01:
++ * the upstream default list only names Samsung/exynos wakelocks and would be
++ * baked into the search string at boot. Ship it empty so that nothing is
++ * blocked until the user writes a device specific list via sysfs.
++ */
++#define LIST_WL_DEFAULT				""
++
++#define LENGTH_LIST_WL				8192
++#define LENGTH_LIST_WL_DEFAULT		(sizeof(LIST_WL_DEFAULT))
++#define LENGTH_LIST_WL_SEARCH		LENGTH_LIST_WL + LENGTH_LIST_WL_DEFAULT + 5
+diff --git a/drivers/base/power/wakeup.c b/drivers/base/power/wakeup.c
+index f72608d1be4b..a01f244ef988 100644
+--- a/drivers/base/power/wakeup.c
++++ b/drivers/base/power/wakeup.c
+@@ -25,6 +25,16 @@
+ 
+ #include "power.h"
+ 
++#ifdef CONFIG_BOEFFLA_WL_BLOCKER
++#include "boeffla_wl_blocker.h"
++
++char list_wl_search[LENGTH_LIST_WL_SEARCH] = {0};
++bool wl_blocker_active = false;
++bool wl_blocker_debug = false;
++
++static void wakeup_source_deactivate(struct wakeup_source *ws);
++#endif
++
+ #ifndef CONFIG_SUSPEND
+ suspend_state_t pm_suspend_target_state;
+ #define pm_suspend_target_state	(PM_SUSPEND_ON)
+@@ -562,8 +572,60 @@ static void wakeup_source_activate(struct wakeup_source *ws)
+  * @ws: Wakeup source to report the event for.
+  * @hard: If set, abort suspends in progress and wake up from suspend-to-idle.
+  */
++#ifdef CONFIG_BOEFFLA_WL_BLOCKER
++/* AP: Function to check if a wakelock is on the wakelock blocker list */
++static bool check_for_block(struct wakeup_source *ws)
++{
++	char wakelock_name[52] = {0};
++	int length;
++
++	/* if debug mode on, print every wakelock requested */
++	if (wl_blocker_debug)
++		printk("Boeffla WL blocker: %s requested\n", ws->name);
++
++	/* if there is no list of wakelocks to be blocked, exit without further checking */
++	if (!wl_blocker_active)
++		return false;
++
++	/* only if ws structure is valid */
++	if (ws) {
++		/* wake lock names handled have maximum length=50 and minimum=1 */
++		length = strlen(ws->name);
++		if ((length > 50) || (length < 1))
++			return false;
++
++		/* check if wakelock is in wake lock list to be blocked */
++		sprintf(wakelock_name, ";%s;", ws->name);
++
++		if (strstr(list_wl_search, wakelock_name) == NULL)
++			return false;
++
++		/* wake lock is in list, print it if debug mode on */
++		if (wl_blocker_debug)
++			printk("Boeffla WL blocker: %s blocked\n", ws->name);
++
++		/* if it is currently active, deactivate it immediately */
++		if (ws->active) {
++			wakeup_source_deactivate(ws);
++
++			if (wl_blocker_debug)
++				printk("Boeffla WL blocker: %s killed\n", ws->name);
++		}
++
++		/* finally block it */
++		return true;
++	}
++
++	/* there was no valid ws structure, do not block by default */
++	return false;
++}
++#endif
++
+ static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
+ {
++#ifdef CONFIG_BOEFFLA_WL_BLOCKER
++	if (!check_for_block(ws)) {	/* AP: check if wakelock is on wakelock blocker list */
++#endif
+ 	ws->event_count++;
+ 	/* This is racy, but the counter is approximate anyway. */
+ 	if (events_check_enabled)
+@@ -571,7 +633,12 @@ static void wakeup_source_report_event(struct wakeup_source *ws, bool hard)
+ 
+ 	if (!ws->active)
+ 		wakeup_source_activate(ws);
++#ifdef CONFIG_BOEFFLA_WL_BLOCKER
++	}
++#endif
+ 
++	/* 4.19 adaptation: hard wake events always pass the blocker,
++	 * otherwise alarms could not wake the device anymore. */
+ 	if (hard)
+ 		pm_system_wakeup();
+ }
+diff --git a/kernel/power/Kconfig b/kernel/power/Kconfig
+index 22a1035b4622..1cdf9f0f7c21 100644
+--- a/kernel/power/Kconfig
++++ b/kernel/power/Kconfig
+@@ -313,3 +313,12 @@ config ENERGY_MODEL
+ 	  The exact usage of the energy model is subsystem-dependent.
+ 
+ 	  If in doubt, say N.
++
++config BOEFFLA_WL_BLOCKER
++	bool "Boeffla generic wakelock blocker driver"
++	depends on PM
++	default n
++	help
++	  Block selected wakelocks at runtime via sysfs so apps cannot keep
++	  the device awake indefinitely. Port of andip71's Boeffla wakelock
++	  blocker v1.1.0 (GPL-2.0), adapted to this kernel version.
+-- 
+2.56.1
+

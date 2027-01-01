@@ -1,7 +1,7 @@
-From 5ae9decff4641dfa77dca09a518010fb73674bb2 Mon Sep 17 00:00:00 2001
+From aecf49c8158cc2cf9842ac57dbdd9067bbfb7da0 Mon Sep 17 00:00:00 2001
 From: lilining308 <lilining308@gmail.com>
 Date: Sat, 26 Dec 2026 19:49:13 +0800
-Subject: [PATCH 21/21] kernelsu: add seccomp filter_count tracking (applied by
+Subject: [PATCH 10/11] kernelsu: add seccomp filter_count tracking (applied by
  KSU build)
 
 ---

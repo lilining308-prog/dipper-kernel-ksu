@@ -1,7 +1,7 @@
-From 025255cb62736049fc191568a978b23c09b302c4 Mon Sep 17 00:00:00 2001
+From 2143ea9d305362bdc25fbfa52bf35b6bd1c0e5af Mon Sep 17 00:00:00 2001
 From: Aditya Eka Pranata <aepranata@gmail.com>
 Date: Tue, 28 Apr 2026 22:25:45 +0700
-Subject: [PATCH 04/21] drivers: kernelsu: use fixed version metadata
+Subject: [PATCH 04/11] drivers: kernelsu: use fixed version metadata
 
 Replace dynamic git-based version detection with static KernelSU version
 and tag values in the build system.

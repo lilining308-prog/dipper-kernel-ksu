@@ -1,7 +1,7 @@
-From a018da3fcdc84d7168a929ce0e1bc52b74f936f9 Mon Sep 17 00:00:00 2001
+From de6ac7f224eff1c544ed1c1dcbdda3eb131ee8ff Mon Sep 17 00:00:00 2001
 From: ShevT <evgeny.shishkov@gmail.com>
 Date: Mon, 3 Jun 2024 12:05:37 +0300
-Subject: [PATCH 07/21] devpts: KernelSU: Fix: Failed to execute pm in terminal
+Subject: [PATCH 07/11] devpts: KernelSU: Fix: Failed to execute pm in terminal
 
 Change-Id: I2204e9a3939969385b5e6b127bbfa3c74a13f4db
 ---

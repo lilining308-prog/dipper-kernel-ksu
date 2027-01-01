@@ -1,7 +1,7 @@
-From 43aa7fc512d46d14c08d800f037cc2baecbc4fb9 Mon Sep 17 00:00:00 2001
+From b570dc03ff62063115c7e6fdb7e20ae162997f31 Mon Sep 17 00:00:00 2001
 From: backslashxx <118538522+backslashxx@users.noreply.github.com>
 Date: Tue, 28 Apr 2026 12:32:00 +0700
-Subject: [PATCH 05/21] fs: scope-minimized manual hooks v2.0
+Subject: [PATCH 05/11] fs: scope-minimized manual hooks v2.0
 
 * https://github.com/backslashxx/KernelSU/issues/5
 

@@ -1,7 +1,7 @@
-From 045d4919fc95a5e2d390ebf9a977bcb6f2d3c704 Mon Sep 17 00:00:00 2001
+From 761382a540c038a70da3f51eb34ac6961399b000 Mon Sep 17 00:00:00 2001
 From: Aditya Eka Pranata <aepranata@gmail.com>
 Date: Tue, 28 Apr 2026 22:23:19 +0700
-Subject: [PATCH 03/21] drivers: kernelsu: move build logic to Makefile
+Subject: [PATCH 03/11] drivers: kernelsu: move build logic to Makefile
 
 Move KernelSU build definitions from Kbuild into Makefile and remove
 the old external module style setup.

@@ -1,7 +1,7 @@
-From da14b9127c84ef28e58d0c16614abd7f7a97cafc Mon Sep 17 00:00:00 2001
+From 5ec109c2524fa9d79f9b288d0ab1fd611e8a50b0 Mon Sep 17 00:00:00 2001
 From: Aditya Eka Pranata <aepranata@gmail.com>
 Date: Sun, 17 May 2026 15:15:37 +0700
-Subject: [PATCH 01/21] drivers: Import KernelSU-Next v3.2.0
+Subject: [PATCH 01/11] drivers: Import KernelSU-Next v3.2.0
 
 Change-Id: I69e589c43b3ab74d4524e6df83c6181c62675332
 ---
